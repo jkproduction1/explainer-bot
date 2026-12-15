@@ -14,12 +14,12 @@ CHANNEL_LABEL = "🔬 EXPLAINER"
 IG_USERNAME = os.getenv("IG_USERNAME", "").strip().lstrip("@").lower()
 TIKTOK_USERNAME = os.getenv("TIKTOK_USERNAME", "").strip().lstrip("@").lower()
 
-# ElevenLabs voice (same house voice as the first channel for now; change here for a different narrator)
-EL_VOICE = "y0s2ExEMuum3muUnA6Zd"
+# ElevenLabs voice: "Brian" (deep, calm American narrator; Jan picked it 2026-12-15, own voice, not the first channel's)
+EL_VOICE = "nPczCjzI2devNBz1zQrb"
 EL_MODEL = "eleven_v4"
 EL_STABILITY = 0.6
 EL_SIMILARITY = 0.3
-EL_SPEED = 1.0
+EL_SPEED = 1.05  # Brian at 0.9 felt too slow to Jan
 
 # Free fallback voice (Microsoft Edge TTS) if ElevenLabs fails
 VOICE = os.getenv("TTS_VOICE", "en-US-AndrewNeural")

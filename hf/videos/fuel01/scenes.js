@@ -5,7 +5,7 @@
 //  - Ford designer Jim Moylan, rainstorm April 1986, pulled up on the wrong side, wrote a memo; first in the 1989 Ford Escort / Mercury Tracer:
 //    https://develop.motorbiscuit.com/what-does-arrow-on-your-dashboard-gas-gauge-actually-mean ; https://www.businesstoday.in/amp/latest/trends/photo/did-you-know-why-fuel-tank-arrows-exist-on-your-dashboard-540593-2026-07-02
 //  - the hose side of the pump icon doesn't consistently match the fuel door side: https://www.snopes.com/autos/techno/icon.asp
-const CUTS = [0, 5, 9, 18, 22, 26, 39];   // 7 shots, ~15 s tip
+const CUTS = [0, 5, 9, 13, 18, 31];   // 6 shots, ~10 s tip, loops
 const T0 = CUTS.map((i, k) => k ? S[i] - 0.1 : 0);
 const { P, EX, mixEx, EIO, E3, EBK, CL, seg, LERP } = K;
 
@@ -154,7 +154,7 @@ SHOTS[11] = (g, lt, u, t) => { g.fillStyle = '#0d0330'; g.fillRect(0, 0, 1080, 1
 SHOTS[12] = (g, lt, u, t) => { g.fillStyle = '#0d0330'; g.fillRect(0, 0, 1080, 1920); K.cam(g, 2.3 + .2 * u, 500, 900, () => { gauge(g, 540, 810, 1.15, t, 0, 1);
     const a = seg(lt, .25, .6); if (a > 0) { const k = EBK(a); K.lit(g, c => { c.translate(470, 950); c.scale(k, k); c.strokeStyle = P.pink; c.lineWidth = 16; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, 80, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-56, -56); c.lineTo(56, 56); c.stroke(); }, { k: .6, glow: P.pink, gb: 30, box: [325, 805, 290, 290], alpha: CL(a * 3) }); } }); };
 SHOTS[13] = SHOTS[0];
-const ORDER = [0, 1, 3, 4, 5, 12, 13];
+const ORDER = [0, 1, 4, 5, 3, 13];
 
 function SCENE(g, t) { let k = 0; for (let i = 0; i < T0.length; i++) if (t >= T0[i]) k = i;
   const lt = t - T0[k], d = (k + 1 < T0.length ? T0[k + 1] : DUR) - T0[k]; SHOTS[ORDER[k]](g, lt, CL(lt / d), t); K.post(g, t); }

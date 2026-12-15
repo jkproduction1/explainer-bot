@@ -125,7 +125,8 @@ def schedule(folder: Path, when: datetime, trial: bool = False) -> list:
     if "youtube" in ids:  # NOT TESTED YET: first YouTube post shows whether Zernio accepts these fields
         meta = json.loads((folder / "meta.json").read_text()) if (folder / "meta.json").exists() else {}
         yt_url = upload(folder / "video.mp4", "video/mp4")
-        yopt = {"title": (meta.get("topic") or folder.name)[:95] + " #shorts", "visibility": "public",
+        yt = (meta.get("yt_title") or "").strip() or ((meta.get("topic") or folder.name)[:90] + " #shorts")
+        yopt = {"title": yt[:100], "visibility": "public",
                 "madeForKids": False, "containsSyntheticMedia": False}
         out.append(_z("POST", "/posts", json={
             "content": cap_yt, "mediaItems": [{"type": "video", "url": yt_url}], "scheduledFor": when.isoformat(),

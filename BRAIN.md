@@ -38,6 +38,10 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
   liner + grab handle, A-pillar, dashboard corner, seat, armrest switches, mirror outside). Never an object on a plain coloured
   background pretending to be a room.
 
+- **YouTube gets its own title + description** (Jan, 2026-12-15). In post.json: `yt_title` (≤100 chars, a curiosity hook,
+  ends with #shorts) and `yt_description` (2–3 plain sentences with the key fact + the source, then 3–4 hashtags incl. #shorts).
+  The IG caption is not reused on YouTube.
+
 ## 3. Facts (hard rule)
 - Every number and claim is checked against reliable sources (space agencies, universities, Britannica, peer-reviewed or
   well-sourced science journalism) BEFORE the script is written. No invented numbers. If sources disagree, say the range

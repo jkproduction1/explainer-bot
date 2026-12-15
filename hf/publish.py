@@ -43,10 +43,11 @@ run("ffmpeg", "-v", "error", "-y", "-ss", str(post.get("cover_at", 1.0)), "-i", 
     "-frames:v", "1", "-q:v", "3", str(d / "cover.jpg"))
 (d / "caption.txt").write_text(post["caption"].strip() + "\n", encoding="utf-8")
 credit = post.get("music_credit_yt", "").strip()   # CC-BY credit line, e.g. "Music: Title by Artist (YouTube Audio Library, CC BY 4.0)"
-(d / "caption_yt.txt").write_text(post["caption"].strip() + ("\n\n" + credit if credit else "") + "\n", encoding="utf-8")
+yt_desc = (post.get("yt_description") or post["caption"]).strip()   # YouTube gets its own description (Jan, 2026-12-15)
+(d / "caption_yt.txt").write_text(yt_desc + ("\n\n" + credit if credit else "") + "\n", encoding="utf-8")
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                             str(d / "video.mp4")], capture_output=True, text=True).stdout.strip())
-meta = {"name": name, "topic": post["topic"], "summary_cs": post["summary_cs"], "sources": post["sources"],
+meta = {"name": name, "topic": post["topic"], "yt_title": post.get("yt_title", ""), "summary_cs": post["summary_cs"], "sources": post["sources"],
         "duration": round(dur, 1), "created": folder[:15]}
 (d / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
 # keep only the 12 newest videos so the branch stays small

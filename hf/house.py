@@ -56,7 +56,7 @@ class Film:
             lines.append(cur)
         for k, ln in enumerate(lines):
             t1 = self.S[lines[k + 1][0]] - 0.04 if k + 1 < len(lines) else self.E[ln[-1]] + 0.5
-            self.cap.append({"t0": round(max(0.0, self.S[ln[0]] - 0.06), 3), "t1": round(t1, 3),
+            self.cap.append({"t0": round(max(0.03, self.S[ln[0]] - 0.06), 3), "t1": round(t1, 3),
                              "words": [(i, self.tok[i].rstrip(",.…:;")) for i in ln]})
 
     def endcard(self, at, line="Follow for one every day"):

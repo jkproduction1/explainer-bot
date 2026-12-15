@@ -7,6 +7,14 @@ data (sources at the bottom) and Jan's notes on every video. When Jan corrects s
 
 ---------------------------------------------------------------------------------------------------------------------
 
+
+## 00. Long-term goal (Jan, 2026-12-15): views, reach, money
+- **Shorts = reach + subscribers, not money.** Shorts RPM ~$0.03-0.10 (~$30-100 per 1M views); long-form RPM ~$1-30. Mid-roll ads only on videos 8+ min.
+- **Phase 1 (now -> 1,000 subs):** one Short a day, find the topics and look that win (log every video in data/learnings.md).
+- **Phase 2:** one long-form video a week, 8-12 min, built from the topics that won as Shorts; link Shorts -> long-form. Long renders are split into parallel GitHub jobs.
+- **Money comes from US/UK viewers;** India brings views but almost no ad money. Write for both, judge revenue by US/UK share.
+- **Biggest monetization risk = "inauthentic content"** (YouTube YPP: mass-produced, template-like, little variation; applies to the whole channel). AI voice itself is allowed. Every video needs its own story, set/camera/light, verified facts and real work. Never ship near-identical videos.
+
 ## 0. The one sentence
 
 **Something happens to YOUR body / YOUR life, we show it from a place you can never see, the tension rises every

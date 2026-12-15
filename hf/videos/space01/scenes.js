@@ -6,7 +6,7 @@
 //    recompression (1950s-60s research); 1965 NASA chamber accident: unconscious in 14 s, saliva on the tongue began to boil:
 //    https://aerospaceweb.org/question/atmosphere/q0291.shtml
 // 12 shots, a cut every 2-3 s on the voice, camera distance changes shot to shot (wide -> close -> detail).
-const CUTS = [0, 7, 10, 14, 20, 24, 32, 36, 39, 42, 47, 52];
+const CUTS = [0, 10, 14, 24, 32, 39, 47, 55];   // 8 shots on Brian's voice (~2-3 s each)
 const T0 = CUTS.map((i, k) => k ? S[i] - 0.1 : 0);
 const { P, EX, mixEx, EIO, E3, EBK, CL, seg, LERP } = K;
 const lungLobe = (c, cx, cy, s, d) => { c.moveTo(cx + d * 22 * s, cy - 170 * s); c.bezierCurveTo(cx + d * 150 * s, cy - 200 * s, cx + d * 200 * s, cy + 50 * s, cx + d * 176 * s, cy + 170 * s); c.bezierCurveTo(cx + d * 120 * s, cy + 226 * s, cx + d * 34 * s, cy + 196 * s, cx + d * 26 * s, cy + 120 * s); c.closePath(); };
@@ -52,16 +52,16 @@ const SHOTS = [
       K.bust(g, { x: 540 + Math.sin(t * 22) * 3 * (1 - u), y: 700 + Math.sin(t * .9) * 8, r: 215, rot: .07, ex: mixEx(EX.shock, EX.scared, seg(u, .25, .7)), t, arms: seg(u, .1, .5) }); }); },
   // 2 CLOSE from the other side: holding the breath, then letting it out
   (g, lt, u, t) => { K.bg(g, t, 13); const rel = seg(u, .62, .8); K.cam(g, 1.08 - .06 * u, 540, 760, () => {
-      K.bust(g, { x: 500 + Math.sin(t * 34) * 5 * (1 - rel), y: 700, r: 215, rot: -.08, ex: mixEx(EX.hold, EX.gasp, rel), t });
-      for (let i = 0; i < 9; i++) { const q = CL((u - .66 - i * .02) / .3); if (q > 0) K.sphere(g, 500 + 90 + q * (260 + i * 22), 830 - q * (120 + i * 30) + Math.sin(i * 2) * 30, 26 - q * 12, '#dffcff', '#7fd9ee', 1 - q); } }); },
+      K.person(g, { x: 520 + Math.sin(t * 34) * 5 * (1 - rel), y: 860, rot: -.08, sc: 1.2, wob: Math.sin(t * 1.4) * .3, ex: mixEx(EX.hold, EX.gasp, rel), t });
+      for (let i = 0; i < 9; i++) { const q = CL((u - .66 - i * .02) / .3); if (q > 0) K.sphere(g, 540 + q * (260 + i * 22), 720 - q * (120 + i * 30) + Math.sin(i * 2) * 30, 26 - q * 12, '#dffcff', '#7fd9ee', 1 - q); } }); },
   // 3 DETAIL, x-ray: the air in the lungs expands
   (g, lt, u, t) => { K.bg(g, t, 17); K.cam(g, 1 + .04 * u, 540, 750, () => {
       K.lit(g, c => { const tg = c.createLinearGradient(100, 300, 900, 1300); tg.addColorStop(0, '#5ff5e4'); tg.addColorStop(1, '#16b8a8'); c.fillStyle = tg; c.beginPath(); c.roundRect(170, 300, 740, 900, 200); c.fill(); }, { k: 2.4, dk: 'rgba(0,70,110,.65)', rim: 'rgba(47,230,210,.8)' });
       lungs(g, 540, 750, 1 + .28 * EIO(u), 0, t); }); },
   // 4 EXTREME DETAIL: ...and could tear them
   (g, lt, u, t) => { K.bg(g, t, 17); K.cam(g, 1.34 + .1 * u, 540, 760, () => {
-      const hot = seg(u, 0, .6); lungs(g, 540 + Math.sin(t * 30) * 4 * hot, 760, 1.28 + .08 * hot + Math.sin(t * 14) * .012, hot, t);
-      const cr = seg(u, .3, .75); if (cr > 0) { g.save(); K.glow(g, '#fff', 24); g.strokeStyle = '#fff8ff'; g.lineWidth = 9; g.lineJoin = 'round'; g.lineCap = 'round'; const pts = [[742, 660], [716, 702], [752, 738], [712, 782], [746, 820], [718, 860]]; g.beginPath(); pts.slice(0, 1 + Math.ceil(cr * 5)).forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.restore(); } }); },
+      const ex = EIO(seg(u, 0, .45)), hot = seg(u, .35, .8); lungs(g, 540 + Math.sin(t * 30) * 4 * hot, 760, 1 + .3 * ex + .08 * hot + Math.sin(t * 14) * .012 * hot, hot, t);
+      const cr = seg(u, .6, .95); if (cr > 0) { g.save(); K.glow(g, '#fff', 24); g.strokeStyle = '#fff8ff'; g.lineWidth = 9; g.lineJoin = 'round'; g.lineCap = 'round'; const pts = [[742, 660], [716, 702], [752, 738], [712, 782], [746, 820], [718, 860]]; g.beginPath(); pts.slice(0, 1 + Math.ceil(cr * 5)).forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.restore(); } }); },
   // 5 DETAIL of the mouth: saliva boils
   (g, lt, u, t) => { K.bg(g, t, 19); K.cam(g, 1 + .1 * u, 540, 800, () => mouth(g, 540, 780, t)); },
   // 6 MEDIUM, head and the 15 s timer: oxygen runs out
@@ -91,8 +91,8 @@ const SHOTS = [
       burst(g, 800, 560, 1.25, seg(u, .08, .8)); }); },
   // 10 WIDE at the station: pulled back inside within 90 s
   (g, lt, u, t) => { K.bg(g, t, 31); const p = EIO(u); K.cam(g, 1 + .05 * u, 620, 850, () => {
-      g.save(); K.glow(g, 'rgba(4,0,22,.6)', 60); const wg = g.createLinearGradient(640, 0, 1140, 0); wg.addColorStop(0, '#f3eeff'); wg.addColorStop(.12, '#d9cffa'); wg.addColorStop(1, '#8f7fd8'); g.fillStyle = wg; g.fillRect(640, -200, 700, 2400); g.restore();
-      g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(640, -200, 10, 2400); g.strokeStyle = 'rgba(90,60,170,.35)'; g.lineWidth = 6; [200, 1440].forEach(y => { g.beginPath(); g.moveTo(650, y); g.lineTo(1140, y); g.stroke(); });
+      g.save(); K.glow(g, 'rgba(4,0,22,.6)', 60); const wg = g.createLinearGradient(640, 0, 1140, 0); wg.addColorStop(0, '#f3eeff'); wg.addColorStop(.12, '#d9cffa'); wg.addColorStop(1, '#8f7fd8'); g.fillStyle = wg; g.fillRect(700, -200, 700, 2400); g.restore();
+      g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(700, -200, 10, 2400); g.strokeStyle = 'rgba(90,60,170,.35)'; g.lineWidth = 6; [200, 1440].forEach(y => { g.beginPath(); g.moveTo(650, y); g.lineTo(1140, y); g.stroke(); });
       [[700, 260], [700, 1380], [1010, 260], [1010, 1380]].forEach(([x, y]) => K.sphere(g, x, y, 16, '#cfc4f5', '#7d6bc4'));
       // porthole, handrail and status lights so the wall reads as a station
       g.save(); g.beginPath(); g.arc(860, 330, 78, 0, 7); g.clip(); const pg = g.createLinearGradient(780, 250, 940, 410); pg.addColorStop(0, '#3b1d86'); pg.addColorStop(1, '#0a0424'); g.fillStyle = pg; g.fillRect(770, 240, 180, 180); g.fillStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.moveTo(780, 240); g.lineTo(840, 240); g.lineTo(800, 420); g.lineTo(770, 420); g.fill(); g.restore();
@@ -111,7 +111,8 @@ const SHOTS = [
       g.strokeStyle = 'rgba(183,155,255,.16)'; g.lineWidth = 6; for (let i = 0; i < 6; i++) { g.beginPath(); g.roundRect(60 + i * 40, 120 + i * 40, 960 - i * 80, 1560 - i * 80, 80); g.stroke(); }
       g.save(); g.beginPath(); g.arc(850, 400, 130, 0, 7); g.clip(); g.fillStyle = '#07031a'; g.fillRect(700, 250, 300, 300); const R = K.R0(3); for (let i = 0; i < 16; i++) { g.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); g.fillStyle = '#fff'; g.beginPath(); g.arc(720 + R() * 260, 270 + R() * 260, 2 + R() * 3, 0, 7); g.fill(); } g.restore();
       K.lit(g, c => { c.strokeStyle = '#cfc4f5'; c.lineWidth = 30; c.beginPath(); c.arc(850, 400, 140, 0, 7); c.stroke(); }, { k: .9, box: [670, 220, 360, 360], dk: 'rgba(70,40,160,.8)' });
-      K.bust(g, { x: 500, y: 760 + Math.sin(t * 2.2) * 8, r: 225, rot: -.04, ex: mixEx(EX.faint, EX.relief, seg(u, .1, .5)), t, arms: 0 }); }); },
+      K.person(g, { x: 480, y: 820 + Math.sin(t * 2.2) * 8, rot: -.04, sc: 1.0, sw: .25 * (1 - seg(u, 0, .6)), ex: mixEx(EX.faint, EX.relief, seg(u, .1, .5)), t }); }); },
 ];
+const SHOTS8 = [SHOTS[0], SHOTS[2], SHOTS[4], SHOTS[5], SHOTS[6], SHOTS[9], SHOTS[10], SHOTS[11]];
 function SCENE(g, t) { let k = 0; for (let i = 0; i < T0.length; i++) if (t >= T0[i]) k = i;
-  const lt = t - T0[k], d = (k + 1 < T0.length ? T0[k + 1] : DUR) - T0[k]; SHOTS[k](g, lt, CL(lt / d), t); K.post(g, t); }
+  const lt = t - T0[k], d = (k + 1 < T0.length ? T0[k + 1] : DUR) - T0[k]; SHOTS8[k](g, lt, CL(lt / d), t); K.post(g, t); }

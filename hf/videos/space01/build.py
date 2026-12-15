@@ -11,7 +11,7 @@ F.headline("What happens to your body", "in space ", "without a suit", "?", unti
 F.captions(first=10, last=54)
 F.endcard(at=F.S[55] - 0.1)
 F.sfx.append((F.S[55] - 0.1, "pop"))
-for i in (7, 10, 14, 20, 24, 32, 36, 39, 42, 47, 52):   # a soft whoosh on every cut
+for i in (10, 14, 24, 32, 39, 47, 55):   # a soft whoosh on every cut
     F.sfx.append((F.S[i] - 0.14, "whoosh"))
 F.write((HERE / "scenes.js").read_text())
-print("CUTS", [round(F.S[i] - 0.1, 2) if i else 0 for i in (0, 7, 10, 14, 20, 24, 32, 36, 39, 42, 47, 52)])
+print("CUTS", [round(F.S[i] - 0.1, 2) if i else 0 for i in (0, 10, 14, 24, 32, 39, 47, 55)])

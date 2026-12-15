@@ -14,6 +14,20 @@ second, the answer lands at the very end, and the last word drops you back into 
 
 ---------------------------------------------------------------------------------------------------------------------
 
+## 0b. Why it works: the brain layer (every rule below traces back to one of these)
+
+| Mechanism (study) | What happens in the brain | Rule it gives us |
+|---|---|---|
+| **Curiosity = anticipated reward** (Kang et al. 2009, Psychological Science; fMRI) | curiosity about an answer lights up the caudate (reward anticipation); people spend scarce time/tokens to get the answer; answers are remembered better 1–2 weeks later, most of all when they **guessed wrong** first | ask in the hook, answer at the end; make the viewer guess wrong first ("most people think…" → "But…"). The wrong guess is what makes it stick. |
+| **The waiting itself is rewarding** (Gruber, Gelman & Ranganath 2014, Neuron) | during high curiosity the midbrain dopamine area + nucleus accumbens are active **before** the answer appears, and the hippocampus remembers even unrelated things shown in that window | the middle of the video is the "anticipation window": put our recognisable look, the channel's "Ooh?" moment and the second fact there — they get remembered too. Never answer early: you'd close the window. |
+| **Curiosity starts from a prediction error** (Gruber & Ranganath 2019, PACE framework) | a surprise (something that breaks what you expected) triggers curiosity, which then boosts memory | frame 0 must break an expectation (danger where you don't expect it, a familiar object doing something wrong). |
+| **Orienting response to cuts** (Lang, LC4MP) | every cut / change grabs attention automatically; **related** cuts help memory, **unrelated** cuts and too many edits overload the limited capacity | change every 1–2 s, but every change continues the same story (same object, closer, inside it, next step). One new piece of information per shot; never a cut + new text + new fact at once. |
+| **Emotional arousal → memory** (McGaugh; amygdala–hippocampus) | arousal releases stress hormones that make the amygdala strengthen long-term storage | mild fear/danger + relief = remembered. But the effect is an inverted U: past a point arousal hurts memory → PG danger, never gore. |
+| **Self-relevance in short video** (Su et al. 2021, NeuroImage: TikTok videos picked for you) | videos matched to the person activated the default mode network (self-related thinking) and the VTA (dopamine) more than generic ones | (our inference) talk to "you", show your body/car/kitchen — content that feels picked for the viewer. |
+| **Short videos switch off effortful thinking** (Hong, Su et al. 2026, NeuroImage) | immersive viewing of preferred short videos deactivates the cognitive-control network and shifts processing toward emotion and immediacy | one idea per video, simple words, emotion first. If the viewer has to think hard, they swipe. |
+
+---------------------------------------------------------------------------------------------------------------------
+
 ## 1. Topic: the 5-point filter (a topic needs at least 4/5, ideally 5/5)
 
 | # | Test | Why it holds people |
@@ -145,7 +159,9 @@ We aim for top 10 %.
 
 - [ ] Topic passes ≥ 4/5 of the filter, has a science explanation and sourced facts (sources in scenes.js + post.json)
 - [ ] Hook: 2nd person, ≤ 8 words, speech at 0.0 s, first frame mid-action with the danger visible
-- [ ] One open question at the TURN, answered only in the PAYOFF
+- [ ] One open question at the TURN, answered only in the PAYOFF; the viewer is led to guess wrong first
+- [ ] Frame 0 breaks an expectation (prediction error)
+- [ ] Every cut continues the same story (related cuts); max one new piece of information per shot
 - [ ] ≥ 3 tension tools used
 - [ ] No filler line; no dates/names unless they are the twist; no CTA
 - [ ] Ends on a connector word; nothing repeats the hook sentence
@@ -169,6 +185,18 @@ We aim for top 10 %.
 ---------------------------------------------------------------------------------------------------------------------
 
 ## Sources
+
+Brain / psychology:
+- Kang et al. 2009, "The wick in the candle of learning" (curiosity → caudate, memory for surprising answers): https://pubmed.ncbi.nlm.nih.gov/19619181/
+- Gruber, Gelman & Ranganath 2014, Neuron (curiosity → midbrain/accumbens anticipation, incidental memory): https://pmc.ncbi.nlm.nih.gov/articles/PMC4252494
+- Gruber & Ranganath 2019, PACE framework (prediction error starts curiosity): https://pmc.ncbi.nlm.nih.gov/articles/PMC6891259
+- Lang, LC4MP (orienting response, related vs unrelated cuts): https://en.wikipedia.org/wiki/LC4MP
+- McGaugh, emotional arousal and lasting memory: https://www.ncbi.nlm.nih.gov/books/NBK231619/
+- Bennion et al., arousal helps memory only up to a point: https://pmc.ncbi.nlm.nih.gov/articles/PMC3955981
+- Su et al. 2021, NeuroImage (personalized TikTok videos → DMN + VTA): https://pubmed.ncbi.nlm.nih.gov/33951514/
+- Hong, Su et al. 2026, NeuroImage (short videos deactivate cognitive control): https://s3.amazonaws.com/media.mediapost.com/uploads/SHORT_VIDEO_brain_effects.pdf
+
+Shorts data:
 
 - Shorts retention benchmark (508K posts): https://quso.ai/research/video-retention-benchmarks
 - "Viewed vs swiped away" = hook score: https://1of10.com/blog/youtube-shorts-analytics/

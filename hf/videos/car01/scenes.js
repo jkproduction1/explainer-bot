@@ -44,13 +44,54 @@ function hud(g, t) { const left = Math.max(0, 60 - t), p = left / 60, x = 540, y
 function sceneWord(g, txt, x, y, size, col, a, rot = 0) { if (a <= 0) return; const k = EBK(a), box = [x - size * 4, y - size * 1.2, size * 8, size * 2.4];
   K.lit(g, c => { c.translate(x, y); c.rotate(rot); c.scale(k, k); c.font = `800 ${size}px Bri`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(txt, 0, 0); }, { k: size / 120, box, glow: col, gb: 40, alpha: CL(a * 3) }); }
 
+
+// pink "no" mark (circle + slash), lit, pops in
+function noMark(g, x, y, r, a) { if (a <= 0) return; const k = EBK(a);
+  K.lit(g, c => { c.translate(x, y); c.scale(k, k); c.strokeStyle = P.pink; c.lineWidth = r * .2; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-r * .7, -r * .7); c.lineTo(r * .7, r * .7); c.stroke(); }, { k: r / 160, glow: P.pink, gb: 40, box: [x - r * 1.6, y - r * 1.6, r * 3.2, r * 3.2], alpha: CL(a * 3) }); }
+// lime arrow (water pressure), pointing in direction ang
+function arrow(g, x, y, ang, len, col, a = 1) { K.lit(g, c => { c.translate(x, y); c.rotate(ang); c.fillStyle = col; c.beginPath(); c.moveTo(0, -18); c.lineTo(len - 50, -18); c.lineTo(len - 50, -44); c.lineTo(len, 0); c.lineTo(len - 50, 44); c.lineTo(len - 50, 18); c.lineTo(0, 18); c.closePath(); c.fill(); }, { k: .5, glow: col, gb: 24, box: [x - len - 60, y - len - 60, 2 * len + 120, 2 * len + 120], alpha: a }); }
+const face = (ex, t, rot = -.2) => c => { c.save(); c.translate(-50, -105); K.head(c, { x: 0, y: 0, r: 70, rot, ex, t }); c.restore(); };
+
 const SHOTS = [
   // 0 HOOK, wide: the car noses into the water, splash, the driver's face in the window
   (g, lt, u, t) => { K.bg(g, t, 7); K.cam(g, 1.02 + .08 * u, 540, 900, () => { const sink = EIO(seg(lt, 0, 2.4));
       car(g, 520, 760 + 160 * sink, 1.05, .32 + .12 * sink, t, c => { c.save(); c.translate(-50, -105); K.head(c, { x: 0, y: 0, r: 70, rot: -.2, ex: mixEx(EX.neutral, EX.shock, seg(lt, .1, .5)), t }); c.restore(); });
       water(g, 1000, t); drops(g, 760, 980, t, 26, 1.8, 3); }); },
 ];
-SHOTS[1] = SHOTS[0]; SHOTS[2] = SHOTS[0]; SHOTS[3] = SHOTS[0]; SHOTS[4] = SHOTS[0]; SHOTS[5] = SHOTS[0]; SHOTS[6] = SHOTS[0];
+// 1 CLOSE outside: the door, half under water; your hand pulls the handle, nothing happens
+SHOTS[1] = (g, lt, u, t) => { K.bg(g, t, 9); K.cam(g, 1.25 + .1 * u, 520, 900, () => {
+    car(g, 560, 860, 1.9, .18, t, face(EX.scared, t, -.1)); water(g, 1060, t);
+    noMark(g, 560, 700, 150, seg(lt, .25, .55)); }); };
+// 2 CROSS-SECTION: water pushes on the door from outside, you push from inside, it doesn't move
+SHOTS[2] = (g, lt, u, t) => { K.bg(g, t, 11); K.cam(g, 1.02 + .06 * u, 540, 860, () => {
+    g.save(); g.beginPath(); g.rect(600, 0, 600, 1920); g.clip(); water(g, 380, t); g.restore();
+    K.lit(g, c => { const dg = c.createLinearGradient(520, 0, 640, 0); dg.addColorStop(0, '#e6dcff'); dg.addColorStop(1, CARD); c.fillStyle = dg; c.beginPath(); c.roundRect(540, 300, 90, 1100, 30); c.fill(); }, { k: 1.2, rim: 'rgba(47,230,210,.8)' });
+    for (let i = 0; i < 6; i++) { const y = 470 + i * 150, push = Math.sin(t * 6 + i) * 10; arrow(g, 1080 + push, y, Math.PI, 300 + (i % 2) * 60, P.lime, .95); }
+    K.person(g, { x: 330 + Math.sin(t * 30) * 4, y: 900, rot: .32, sc: .95, wob: -.6, ex: mixEx(EX.scared, EX.hold, seg(u, .2, .6)), t }); }); };
+// 3 CLOSE: your hand with the phone, a call screen, NO
+SHOTS[3] = (g, lt, u, t) => { K.bg(g, t, 13); K.cam(g, 1.05 + .08 * u, 540, 820, () => { const dip = EIO(seg(u, .55, 1));
+    K.lit(g, c => { c.strokeStyle = P.skin; c.lineCap = 'round'; c.lineWidth = 120; c.beginPath(); c.moveTo(-100, 1500); c.quadraticCurveTo(250, 1250, 420, 1040 + 200 * dip); c.stroke(); }, { k: 1.2, dk: 'rgba(190,40,120,.6)', rim: 'rgba(47,230,210,.8)' });
+    K.lit(g, c => { c.translate(540, 820 + 220 * dip); c.rotate(-.12 + .3 * dip); c.fillStyle = '#14072e'; c.beginPath(); c.roundRect(-190, -360, 380, 720, 60); c.fill(); }, { k: 1.2, rim: 'rgba(183,155,255,.9)', box: [200, 300, 700, 1300] });
+    g.save(); g.translate(540, 820 + 220 * dip); g.rotate(-.12 + .3 * dip); const sg = g.createLinearGradient(0, -330, 0, 330); sg.addColorStop(0, '#4c1796'); sg.addColorStop(1, '#230a5e'); g.fillStyle = sg; g.beginPath(); g.roundRect(-165, -330, 330, 660, 44); g.fill();
+    g.fillStyle = '#fff8ff'; g.font = '800 64px Bri'; g.textAlign = 'center'; g.fillText('911', 0, -170); K.sphere(g, 0, 170, 64, P.lime, '#5d9a00'); g.restore();
+    noMark(g, 540, 820, 230, seg(lt, .2, .5)); water(g, 1500 - 300 * dip, t); }); };
+// 4 WIDE: help is far away (ambulance on the far shore), you are in the water
+SHOTS[4] = (g, lt, u, t) => { K.bg(g, t, 17); K.cam(g, 1 + .05 * u, 540, 900, () => {
+    K.lit(g, c => { c.fillStyle = '#3b1d86'; c.beginPath(); c.moveTo(-50, 700); c.quadraticCurveTo(300, 560, 700, 640); c.quadraticCurveTo(900, 680, 1130, 620); c.lineTo(1130, 900); c.lineTo(-50, 900); c.closePath(); c.fill(); }, { k: 1, shadow: false, rim: 'rgba(183,155,255,.6)' });
+    const ax = 230 + 60 * u; K.lit(g, c => { c.fillStyle = '#fff8ff'; c.beginPath(); c.roundRect(ax - 50, 600, 100, 50, 10); c.fill(); c.fillStyle = P.pink; c.fillRect(ax - 8, 610, 16, 30); c.fillRect(ax - 20, 618, 40, 14); }, { k: .4, box: [ax - 80, 560, 160, 120] });
+    K.sphere(g, ax - 20, 594, 9, (Math.floor(t * 6) % 2) ? '#ff4f6a' : '#4fa3ff', '#222', 1);
+    g.save(); g.setLineDash([4, 22]); g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 8; g.beginPath(); g.moveTo(ax + 60, 640); g.quadraticCurveTo(600, 760, 760, 1000); g.stroke(); g.restore();
+    water(g, 880, t); car(g, 760, 1080, .55, .35, t, face(EX.scared, t)); }); };
+// 5 MEDIUM: the nose dives, water climbs the windows, the clock is the hero
+SHOTS[5] = (g, lt, u, t) => { K.bg(g, t, 19); K.cam(g, 1.1 + .1 * u, 540, 900, () => { const d = EIO(u);
+    car(g, 520, 820 + 120 * d, 1.25, .38 + .1 * d, t, face(mixEx(EX.scared, EX.gasp, d), t)); water(g, 930, t); drops(g, 860, 930, t, 12, 1.2, 9); }); };
+// 6 MEDIUM-CLOSE: you in the seat, the belt across your chest; you press the red button and the belt flies off
+SHOTS[6] = (g, lt, u, t) => { K.bg(g, t, 21); K.cam(g, 1.04 + .08 * u, 540, 820, () => { const off = EIO(seg(u, .3, .75));
+    K.lit(g, c => { const sg = c.createLinearGradient(0, 300, 0, 1500); sg.addColorStop(0, '#6a3fd6'); sg.addColorStop(1, '#2c1270'); c.fillStyle = sg; c.beginPath(); c.roundRect(240, 300, 600, 1300, [200, 200, 40, 40]); c.fill(); c.fillStyle = '#4c2aa8'; c.beginPath(); c.roundRect(390, 160, 300, 170, 70); c.fill(); }, { k: 1.4, rim: 'rgba(183,155,255,.6)' });
+    K.bust(g, { x: 540, y: 620, r: 210, rot: 0, ex: mixEx(EX.scared, EX.gasp, off), t, arms: 0 });
+    K.lit(g, c => { c.strokeStyle = '#3a3d44'; c.lineWidth = 70; c.lineCap = 'butt'; const k = off; c.beginPath(); c.moveTo(380 - 200 * k, 760 - 500 * k); c.lineTo(720 + 300 * k, 1060 - 200 * k); c.stroke(); }, { k: 1, rim: 'rgba(47,230,210,.6)' });
+    K.lit(g, c => { c.fillStyle = '#cfc4f5'; c.beginPath(); c.roundRect(700, 1030, 190, 110, 34); c.fill(); c.fillStyle = P.pink; c.beginPath(); c.roundRect(745, 1058, 100, 56, 20); c.fill(); }, { k: .8, glow: off > .05 ? P.pink : null, gb: 30 });
+    K.lit(g, c => { c.strokeStyle = P.skin; c.lineCap = 'round'; c.lineWidth = 64; c.beginPath(); c.moveTo(470, 900); c.quadraticCurveTo(640, 1010, 790 + 6 * Math.sin(t * 20) * (1 - off), 1080); c.stroke(); }, { k: 1, dk: 'rgba(190,40,120,.6)', rim: 'rgba(47,230,210,.8)' }); }); };
 // 7 CLOSE, driver's view of the driver's door: the whole frame is the cabin (roof liner, A-pillar, dashboard, seat), the glass slides down, water right under it
 SHOTS[7] = (g, lt, u, t) => { g.fillStyle = '#1a0a4a'; g.fillRect(0, 0, 1080, 1920);
   K.cam(g, 1.03 + .06 * u, 560, 800, () => { const op = EIO(seg(u, .12, .8));
@@ -82,13 +123,28 @@ SHOTS[7] = (g, lt, u, t) => { g.fillStyle = '#1a0a4a'; g.fillRect(0, 0, 1080, 19
     K.lit(g, c => { const sg = c.createLinearGradient(-60, 0, 260, 0); sg.addColorStop(0, '#120638'); sg.addColorStop(1, '#4c2aa8'); c.fillStyle = sg; c.beginPath(); c.moveTo(-60, 1300); c.quadraticCurveTo(200, 1320, 190, 1600); c.lineTo(170, 1980); c.lineTo(-60, 1980); c.closePath(); c.fill(); }, { k: 1.2, rim: 'rgba(183,155,255,.5)', box: [-100, 1200, 400, 800] });
     // your hand comes in from the left, above the captions, and presses the window switch
     K.lit(g, c => { c.strokeStyle = P.skin; c.lineCap = 'round'; c.lineWidth = 76; c.beginPath(); c.moveTo(-80, 1160); c.quadraticCurveTo(230, 1120, 370, 1020); c.stroke(); c.lineWidth = 40; c.beginPath(); c.moveTo(300, 1080); c.lineTo(385, 1010); c.stroke(); }, { k: 1, dk: 'rgba(190,40,120,.6)', rim: 'rgba(47,230,210,.8)', box: [-150, 900, 650, 400] }); }); };
-SHOTS[8] = SHOTS[7];
+// 8 MEDIUM: kids out first, the oldest one climbing through the open window
+SHOTS[8] = (g, lt, u, t) => { K.bg(g, t, 23); K.cam(g, 1.12 - .05 * u, 540, 860, () => { const out = EIO(seg(u, .05, .8));
+    car(g, 540, 1000, 1.35, .08 + Math.sin(t * 1.3) * .02, t, face(EX.scared, t, .1));
+    K.person(g, { x: 470 + 40 * out, y: 870 - 300 * out, rot: -.4 + .4 * out, sc: .4, wob: Math.sin(t * 3) * .5, ex: mixEx(EX.scared, EX.relief, out), t });
+    water(g, 1010, t); }); };
 // 9 WIDE: car half under, you on the roof, the kid already out
 SHOTS[9] = (g, lt, u, t) => { K.bg(g, t, 23); K.cam(g, 1.06 - .05 * u, 540, 900, () => {
     car(g, 540, 1080 + 30 * u, 1.05, .05 + Math.sin(t * 1.3) * .02, t);
     K.person(g, { x: 470, y: 690 + Math.sin(t * 1.3) * 8, rot: -.05, sc: .62, wob: Math.sin(t * 2) * .4, ex: mixEx(EX.scared, EX.relief, seg(u, .2, .7)), t });
     K.person(g, { x: 760, y: 770 + Math.sin(t * 1.3 + .5) * 8, rot: .1, sc: .42, wob: Math.sin(t * 2.4) * .5, ex: EX.relief, t });
     water(g, 1000, t); }); };
-SHOTS[10] = SHOTS[9]; SHOTS[11] = SHOTS[9]; SHOTS[12] = SHOTS[0];
+// 10 UNDER WATER: most people wait inside while the car fills up
+SHOTS[10] = (g, lt, u, t) => { K.bg(g, t, 29); K.cam(g, 1.04 + .08 * u, 540, 900, () => {
+    water(g, 300, t); car(g, 540, 1000 + 40 * u, 1.3, .12, t, c => { face(mixEx(EX.scared, EX.gasp, u), t, .05)(c); c.fillStyle = 'rgba(47,160,200,.55)'; c.fillRect(-200, -95 - 100 * u, 300, 200); });
+    g.save(); g.fillStyle = 'rgba(10,40,110,.35)'; g.fillRect(0, 300, 1080, 1620); g.restore();
+    const R = K.R0(13); for (let i = 0; i < 14; i++) { const q = ((lt * .5 + R()) % 1); K.bubble(g, 420 + R() * 260, 820 - q * 520, 8 + R() * 18, '#bff6ff', 1 - q); } }); };
+// 11 CLOSE: too late, the switch is pressed but the glass won't move, water presses on it, the light dies
+SHOTS[11] = (g, lt, u, t) => { const k7 = SHOTS[7]; g.save(); k7(g, 0.05, 0, t); g.restore();
+  g.save(); g.fillStyle = 'rgba(10,40,110,.55)'; g.fillRect(0, 0, 1080, 1920); g.restore();
+  for (let i = 0; i < 4; i++) arrow(g, 1100 + Math.sin(t * 6 + i) * 10, 430 + i * 120, Math.PI, 260, P.lime, .9);
+  noMark(g, 540, 620, 190, seg(lt, .3, .6));
+  const bo = EIO(seg(u, .4, 1)), vg = g.createRadialGradient(540, 800, Math.max(1, 900 - 700 * bo), 540, 800, 1500 - 700 * bo); vg.addColorStop(0, 'rgba(7,3,26,0)'); vg.addColorStop(1, 'rgba(7,3,26,.95)'); g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920); };
+SHOTS[12] = SHOTS[0];
 function SCENE(g, t) { let k = 0; for (let i = 0; i < T0.length; i++) if (t >= T0[i]) k = i;
   const lt = t - T0[k], d = (k + 1 < T0.length ? T0[k + 1] : DUR) - T0[k]; SHOTS[k](g, lt, CL(lt / d), t); hud(g, t); K.post(g, t); }

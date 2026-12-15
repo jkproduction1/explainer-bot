@@ -62,7 +62,7 @@ class Film:
     def endcard(self, at, line="Follow for one every day"):
         self.end_at, self.end_line = round(at, 3), line
 
-    def write(self, scenes_js, music="assets/music.mp3", music_vol=0.11):
+    def write(self, scenes_js, music="assets/music.mp3", music_vol=0.06):
         cap = "".join('<div class="cl" id="cl%d">%s</div>' % (k, " ".join(
             f'<span class="cw" id="cw{i}">{html.escape(t)}</span>' for i, t in c["words"])) for k, c in enumerate(self.cap))
         end = ""

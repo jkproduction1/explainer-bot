@@ -16,8 +16,8 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
 1. **Hook = the strongest moment of the video, always** (Jan, 2026-12-15). A question in the first second, on screen as the headline from frame 0 and spoken as the first words; the first frame already shows something surprising.
 2. The story in 3–4 beats. Every beat is SHOWN by the picture (see §4), the voice only names it.
 3. **The answer at the end** (the payoff the hook promised).
-4. Last line, always: **"Follow for one every day."** (end card pill, lime).
-- Voice (ElevenLabs) + word-by-word captions + music under the voice, always.
+4. **No "Follow" ending** (Jan, 2026-12-15). The video is built to **loop**: the last line and the last frame lead straight back into the first one (e.g. the answer ends on the hook's image, or the last sentence finishes with the first words), so viewers watch it twice.
+- Voice (ElevenLabs, Brian) + word-by-word captions + music under the voice, always. Music is quiet: clearly under the voice (Jan: quieter than space01).
 - Nothing ever stands still: slow camera push-in, floating, drifting particles, twinkling stars.
 - **A cut every 2–3 s** (Jan, 2026-11-14: attention). A 25 s video = 10–12 shots, cut on the voice (`CUTS` = word indices in
   scenes.js). **Change the camera distance from shot to shot**: wide → close → detail → wide; go close whenever the emotion
@@ -53,7 +53,7 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
 
 ## 5. Pipeline (same engine as the first channel, trimmed)
 1. Pick the topic (`data/topics.md`), verify facts, write `hf/videos/<name>/script.txt` (one line, last sentence
-   "Follow for one every day.").
+   no "Follow" line; the last sentence loops back into the hook).
 2. Voice: put `{"name": "<name>", "text": "<script>"}` into `data/voice_queue.json`, push, run workflow **Voice (ElevenLabs)**
    → `voice-samples/<name>.mp3` + `.json` (word timings) on the `videos` branch.
 3. `hf/new.sh <name>` (scratch project in hf/work/<name>; `OFFLINE=1` = silent voice with estimated timings for layout tests).
@@ -79,7 +79,7 @@ as an accent. Paid videos are labelled as such (TikTok commercialContentType = b
 Occasional unpaid "how X works" videos about well-known products serve as samples to show brands.
 
 ## 8. Director checklist (PASS only if all true)
-- Hook question readable and spoken in the first second; answer delivered at the end; ends with "Follow for one every day."
+- Hook question readable and spoken in the first second; answer delivered at the end; the ending loops seamlessly into the first second (no "Follow" line).
 - Every fact has a source in post.json; no number that is not in a source.
 - Every beat understandable with the sound off (picture + caption), and nothing bright under the captions.
 - No AI framing, no mascot, nothing that looks like another channel. 20–30 s. Music audible but under the voice.

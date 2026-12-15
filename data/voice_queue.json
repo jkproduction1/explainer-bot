@@ -1,26 +1,6 @@
 [
  {
-  "name": "sample_brian",
-  "text": "There is a lake under Antarctica... that hasn't seen the sun for fifteen million years. And something might be living in it.",
-  "voice_id": "nPczCjzI2devNBz1zQrb",
-  "speed": 0.9
- },
- {
-  "name": "sample_bill",
-  "text": "There is a lake under Antarctica... that hasn't seen the sun for fifteen million years. And something might be living in it.",
-  "voice_id": "pqHfZKP75CvOlQylNhV4",
-  "speed": 0.9
- },
- {
-  "name": "sample_adam",
-  "text": "There is a lake under Antarctica... that hasn't seen the sun for fifteen million years. And something might be living in it.",
-  "voice_id": "pNInz6obpgDQGcFmaJgB",
-  "speed": 0.9
- },
- {
-  "name": "sample_eric",
-  "text": "There is a lake under Antarctica... that hasn't seen the sun for fifteen million years. And something might be living in it.",
-  "voice_id": "cjVigY5qzO86Huf0OWal",
-  "speed": 0.9
+  "name": "space01",
+  "text": "What happens to your body in space without a suit? Don't hold your breath. The air in your lungs expands and could tear them. The saliva on your tongue starts to boil. In about fifteen seconds, you black out. Your body swells, but you do not explode. Back inside within ninety seconds, you can survive. Follow for one every day."
  }
 ]

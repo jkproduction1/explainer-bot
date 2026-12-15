@@ -115,6 +115,9 @@ Never: real gore, real injuries, real people, anything that would make IG/YouTub
 ---------------------------------------------------------------------------------------------------------------------
 
 ## 5. Visual rules (short version; details in BRAIN.md §2/§4)
+- **Look (Jan, 2026-12-15): realistic cinematic 3D world + flat 2D characters.** Engine: cartoon-shorts-kit (MIT, three.js + Remotion). Light makes most of it: a mood light with a visible source (overcast/storm sky, window shafts, one warm lamp in the dark), haze/fog for depth, photo PBR materials (Poly Haven CC0: wood, plaster, metal), film grade (lower saturation, more contrast, warm vs cool), vignette.
+- **Characters act, never pop:** expressions change gradually (eyes inside a blink, then mouth, ~10 frames), body moves with the emotion (lean, flinch, gesture, turn), mouth follows the voice. No hard cut between two faces.
+- **Camera serves attention:** every shot's angle and move point at what the viewer must look at now (object detail, face, wide). Low angle + wide lens + character close to the lens is the default for drama. Rack focus between object and face when attention moves (DOF is ON, unlike the kit's default).
 - **No floating elements, ever.** A detail (gauge, arrow, number, diagram) lives INSIDE its real object and place: the fuel gauge sits in the dashboard, a cross-section is cut into the real arm lying on the real table, with the room still visible. A detail on a plain background reads as PowerPoint.
 - **People use the rig** (`K.rig`): feet planted on the floor, contact shadow under each foot + soft body shadow, breathing, poses from `POSE` (stand, walk, scared, reach, sit, point, shrug, cheer) blended with `mixPose`. Emotion on the face (`EX`) AND in the body (scared = lean back, knees bent, arms up). Never a floating bust.
 

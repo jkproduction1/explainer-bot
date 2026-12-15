@@ -13,7 +13,7 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
   space, "what's inside", Pisa / tattoo / Hindenburg 87k in a day).
 
 ## 2. Structure of every video
-1. **Hook = a question in the first second**, on screen as the headline from frame 0 and spoken as the first words.
+1. **Hook = the strongest moment of the video, always** (Jan, 2026-12-15). A question in the first second, on screen as the headline from frame 0 and spoken as the first words; the first frame already shows something surprising.
 2. The story in 3–4 beats. Every beat is SHOWN by the picture (see §4), the voice only names it.
 3. **The answer at the end** (the payoff the hook promised).
 4. Last line, always: **"Follow for one every day."** (end card pill, lime).

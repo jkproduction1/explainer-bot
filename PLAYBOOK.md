@@ -107,6 +107,8 @@ Never: real gore, real injuries, real people, anything that would make IG/YouTub
 ---------------------------------------------------------------------------------------------------------------------
 
 ## 5. Visual rules (short version; details in BRAIN.md §2/§4)
+- **No floating elements, ever.** A detail (gauge, arrow, number, diagram) lives INSIDE its real object and place: the fuel gauge sits in the dashboard, a cross-section is cut into the real arm lying on the real table, with the room still visible. A detail on a plain background reads as PowerPoint.
+- **People use the rig** (`K.rig`): feet planted on the floor, contact shadow under each foot + soft body shadow, breathing, poses from `POSE` (stand, walk, scared, reach, sit, point, shrug, cheer) blended with `mixPose`. Emotion on the face (`EX`) AND in the body (scared = lean back, knees bent, arms up). Never a floating bust.
 
 - Look: hf/kit "lit flat-science" (bevel, rim light, soft shadows, violet/lime palette, our faceless-free cartoon character).
 - A new shot every ~2 s; something moves or changes every 1–2 s; the camera is never still.
@@ -173,6 +175,7 @@ We aim for top 10 %.
 ---------------------------------------------------------------------------------------------------------------------
 
 ## 10. Log of Jan's corrections (newest first; each one is now a rule above)
+- 2026-12-15: details floating on a plain background look like PowerPoint; characters must stand on the ground, be rigged, move and show emotion.
 
 - 2026-12-15 fuel01: history (1986/Ford/1989) is filler for a tip — cut; "left/right" is obvious — cut; the pump-hose
   myth confused people — replaced with a relatable payoff (rental cars); end ONLY on "So…".

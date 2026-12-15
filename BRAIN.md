@@ -38,6 +38,8 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
   (a half steering wheel, a strap), leave it out instead.
 - **Loop ending = only the connector word** (Jan, 2026-12-15): the script ends on "So..." / "But..." and the video jumps
   back to the hook. Never repeat the hook sentence at the end, it plays twice when the video loops.
+- **Rig** (2026-12-15): `K.rig(g,{x, gy, seat, sc, face, pose, ex, t, shirt, gloves, cast})` draws a full body with bones; returns `{hand, elbow, handB, head, pelvis}` so props (a saw, a phone) attach to the real hand. Poses: `K.POSE.*`, `K.walk(phase)`, `K.mixPose(a,b,t)`. Feet always land on `gy` (contact shadows built in).
+- **No floating details**: zoom INTO the place instead of cutting to a plain background (see PLAYBOOK §5).
 - **Every shot has a real place** (Jan, 2026-12-15): a car is always on a road, at a pump or in a garage; a memo lies on a desk
   in an office. A plain gradient/space background only for deliberate macro shots or the big re-hook moment.
 - **Places must read as places**: an interior fills the WHOLE frame with its cues (a car: door panel wrapping the window, roof

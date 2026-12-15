@@ -135,6 +135,68 @@ const K = (() => {
     part(c => { c.fillStyle = P.hair; c.beginPath(); c.arc(0, -190, 94 + sw * 16, Math.PI * 1.02, Math.PI * 1.98); c.quadraticCurveTo(10, -250, -92 - sw * 16, -200); c.fill(); }, { shadow: false, hi: 'rgba(190,150,255,.8)', dk: 'rgba(10,0,40,.7)' });
     g.save(); g.globalAlpha *= o.alpha == null ? 1 : o.alpha; T(g); g.translate(0, -175); g.scale(1 + sw * .17, 1 + sw * .17); features(g, o.ex, o.t); g.restore(); }
 
+
+  // ---- RIG: full-body character with bones, poses, feet planted on the ground, contact + cast shadow, breathing.
+  // o: x, gy (ground y: feet always land here), sc, face (1 right / -1 left), pose (POSE.* or mixPose / walk(ph)), ex, t,
+  //    seat (y of a seat: pelvis sits there, feet still try to reach gy), shadow (false to skip), alpha
+  // angles are radians from straight down, + = towards the face direction. knee < 0 bends back, elbow > 0 bends forward.
+  const POSE = {
+    stand:  { lean: 0,    hL: .05,  kL: -.05, hR: -.06, kR: -.04, sL: -.08, eL: .2,  sR: .06, eR: .22,  head: 0,   sq: 0 },
+    scared: { lean: -.16, hL: .3,   kL: -.5,  hR: -.1,  kR: -.35, sL: 1.2,  eL: 1.3, sR: 1.0, eR: 1.5, head: -.12, sq: .12 },
+    reach:  { lean: .1,   hL: .12,  kL: -.1,  hR: -.14, kR: -.06, sL: .5,   eL: .9,  sR: 1.25, eR: .35, head: .2,  sq: 0 },
+    shrug:  { lean: 0,    hL: .05,  kL: -.05, hR: -.06, kR: -.04, sL: .9,   eL: -1.6, sR: -.9, eR: 1.6, head: .1,  sq: 0 },
+    point:  { lean: .05,  hL: .12,  kL: -.08, hR: -.1,  kR: -.04, sL: -.1,  eL: .3,  sR: 1.5, eR: .05, head: .06, sq: 0 },
+    sit:    { lean: -.05, hL: 1.45, kL: -1.4, hR: 1.35, kR: -1.3, sL: .35,  eL: .9,  sR: .2,  eR: .6,  head: 0,   sq: .04, sitting: 1 },
+    cheer:  { lean: -.05, hL: .1,   kL: -.1,  hR: -.12, kR: -.05, sL: 2.9,  eL: .2,  sR: -2.9, eR: -.2, head: -.15, sq: -.06 },
+  };
+  function mixPose(a, b, t) { t = CL(t); const o = {}; for (const k in a) o[k] = LERP(a[k], b[k] == null ? a[k] : b[k], t); return o; }
+  // walk cycle, ph = phase in cycles (e.g. t*1.6)
+  function walk(ph) { const a = Math.sin(ph * Math.PI * 2), c = Math.cos(ph * Math.PI * 2);
+    return { lean: .06, hL: .42 * a, kL: -.1 - .75 * Math.max(0, c), hR: -.42 * a, kR: -.1 - .75 * Math.max(0, -c),
+      sL: -.4 * a, eL: .35, sR: .4 * a, eR: .35, head: .03 * c, sq: .03 * Math.abs(a), bob: -8 * Math.abs(c) }; }
+  const RL = { thigh: 135, shin: 130, upper: 112, fore: 108, torso: 245, hip: 38, sh: 78 };
+  function rig(g, o) { const sc = o.sc || 1, f = o.face || 1, t = o.t || 0, p = Object.assign({}, POSE.stand, o.pose || {});
+    const br = Math.sin(t * 2.3) * .018, sq = p.sq || 0;
+    const fk = (x, y, a1, l1, a2, l2) => { const kx = x + Math.sin(a1) * l1 * f, ky = y + Math.cos(a1) * l1, b = a1 + a2; return [kx, ky, kx + Math.sin(b) * l2 * f, ky + Math.cos(b) * l2]; };
+    // local space: pelvis at (0,0), sc applied later
+    const legL = fk(-RL.hip * f * .5, 0, p.hL, RL.thigh, p.kL, RL.shin), legR = fk(RL.hip * f * .5, 0, p.hR, RL.thigh, p.kR, RL.shin);
+    const footY = Math.max(legL[3], legR[3]) + 24;
+    let px = o.x, py = (o.gy - footY * sc) + (p.bob || 0) * sc;
+    if (p.sitting && o.seat != null) py = o.seat;
+    const torsoLen = RL.torso * (1 - sq) * (1 + br), lean = p.lean * f;
+    const chest = [Math.sin(lean) * torsoLen, -Math.cos(lean) * torsoLen];
+    const shY = -Math.cos(lean) * torsoLen * .82, shX = Math.sin(lean) * torsoLen * .82;
+    const armL = fk(shX - RL.sh * .5 * f, shY, p.sL + lean, RL.upper, p.eL, RL.fore), armR = fk(shX + RL.sh * .5 * f, shY, p.sR + lean, RL.upper, p.eR, RL.fore);
+    const R = 560 * sc, box = [px - R, py - R * 1.25, 2 * R, R * 2.1], A = o.alpha == null ? 1 : o.alpha;
+    const W2 = c => { c.translate(px, py); c.scale(sc, sc); c.lineCap = 'round'; c.lineJoin = 'round'; };
+    const part = (fn, q) => lit(g, c => { c.save(); W2(c); fn(c); c.restore(); }, Object.assign({ k: sc, box, alpha: A, shadow: false }, q));
+    // ground shadows: soft body shadow + tight dark contact under each foot (they make it stand ON the floor)
+    if (o.shadow !== false) { const gy = p.sitting && o.seat != null ? o.seat + 40 * sc : o.gy; g.save(); g.globalAlpha *= A;
+      const sg = g.createRadialGradient(px + 60 * sc, gy, 10, px + 60 * sc, gy, 300 * sc); sg.addColorStop(0, 'rgba(10,0,30,.42)'); sg.addColorStop(1, 'rgba(10,0,30,0)');
+      g.fillStyle = sg; g.beginPath(); g.ellipse(px + 60 * sc, gy, 300 * sc, 46 * sc, 0, 0, 7); g.fill();
+      if (!p.sitting || o.seat == null) [legL, legR].forEach(L => { const fx = px + (L[2] + 14 * f) * sc, lift = Math.max(0, (footY - 24 - L[3])) * sc;
+        const k = Math.max(0, 1 - lift / (60 * sc)); if (k <= 0) return; const cg = g.createRadialGradient(fx, gy, 2, fx, gy, 70 * sc); cg.addColorStop(0, `rgba(6,0,20,${.75 * k})`); cg.addColorStop(1, 'rgba(6,0,20,0)');
+        g.fillStyle = cg; g.beginPath(); g.ellipse(fx, gy + 4 * sc, 80 * sc, 16 * sc, 0, 0, 7); g.fill(); });
+      g.restore(); }
+    const limb = (c, x, y, L, w1, w2) => { c.lineWidth = w1; c.beginPath(); c.moveTo(x, y); c.lineTo(L[0], L[1]); c.stroke(); c.lineWidth = w2; c.beginPath(); c.moveTo(L[0], L[1]); c.lineTo(L[2], L[3]); c.stroke(); };
+    const shoe = (c, L) => { c.fillStyle = '#fff8ff'; c.beginPath(); c.ellipse(L[2] + 16 * f, L[3] + 6, 44, 24, 0, 0, 7); c.fill(); c.fillStyle = '#b9a7f0'; c.fillRect(L[2] + 16 * f - 44, L[3] + 14, 88, 10); };
+    const hand = (c, L) => { c.fillStyle = o.gloves || P.skin; c.beginPath(); c.arc(L[2], L[3], 26, 0, 7); c.fill(); };
+    const back = f > 0 ? [legL, armL, -1] : [legR, armR, 1];   // limbs further from camera drawn first, darker
+    const front = f > 0 ? [legR, armR, 1] : [legL, armL, -1];
+    const legX = s => s * RL.hip * f * .5 * f, armX = s => shX + s * RL.sh * .5 * f * f;
+    part(c => { c.strokeStyle = '#3a1c8a'; limb(c, legX(back[2]), 0, back[0], 74, 64); shoe(c, back[0]); }, { dk: 'rgba(10,0,40,.7)' });
+    part(c => { c.strokeStyle = '#d98cb0'; limb(c, armX(back[2]), shY, back[1], 46, 42); c.fillStyle = o.gloves ? '#4aa9d6' : '#d98cb0'; c.beginPath(); c.arc(back[1][2], back[1][3], 25, 0, 7); c.fill(); }, { dk: 'rgba(150,30,100,.6)' });
+    part(c => { c.strokeStyle = P.pants; limb(c, legX(front[2]), 0, front[0], 80, 70); shoe(c, front[0]); }, { rim: 'rgba(47,230,210,.9)' });
+    part(c => { c.save(); c.rotate(lean); const tg = c.createLinearGradient(-100, -torsoLen, 100, 20); const sh = o.shirt || ['#5ff5e4', '#16b8a8']; tg.addColorStop(0, sh[0]); tg.addColorStop(1, sh[1]); c.fillStyle = tg;
+      c.fillStyle = P.skin; c.fillRect(-26, -torsoLen - 40, 52, 60); c.fillStyle = tg;
+      const w = 190 * (1 + sq * .6); c.beginPath(); c.roundRect(-w / 2, -torsoLen, w, torsoLen + 40, [70, 70, 50, 50]); c.fill(); c.fillStyle = P.pants; c.beginPath(); c.roundRect(-w / 2, -10, w, 56, 26); c.fill(); c.restore(); }, { dk: 'rgba(0,70,110,.65)', rim: 'rgba(255,255,255,.5)' });
+    part(c => { c.strokeStyle = P.skin; limb(c, armX(front[2]), shY, front[1], 50, 46); hand(c, front[1]);
+      if (o.cast) { const L = front[1], dx = L[2] - L[0], dy = L[3] - L[1]; c.strokeStyle = '#f4f0ff'; c.lineWidth = 92; c.beginPath(); c.moveTo(L[0] + dx * .08, L[1] + dy * .08); c.lineTo(L[0] + dx * .92, L[1] + dy * .92); c.stroke(); } }, { dk: 'rgba(190,40,120,.6)', rim: 'rgba(47,230,210,.8)' });
+    const hx = px + (chest[0] + Math.sin(lean) * 95) * sc, hy = py + (chest[1] - Math.cos(lean) * 95) * sc;
+    head(g, { x: hx, y: hy, r: 92 * sc, rot: lean + p.head * f, ex: o.ex, t, alpha: A });
+    const Wp = (x, y) => [px + x * sc, py + y * sc];
+    return { hand: Wp(front[1][2], front[1][3]), elbow: Wp(front[1][0], front[1][1]), handB: Wp(back[1][2], back[1][3]), head: [hx, hy], pelvis: [px, py] }; }
+
   function helmet(g, x, y, rot, s, alpha) { const T = c => { c.translate(x, y); c.rotate(rot); c.scale(s, s); }, box = [x - 200 * s, y - 200 * s, 400 * s, 400 * s];
     lit(g, c => { c.save(); T(c); c.fillStyle = '#cfc4f5'; c.beginPath(); c.roundRect(-70, 104, 140, 34, 14); c.fill(); c.restore(); }, { k: .6 * s, box, alpha });
     lit(g, c => { c.save(); T(c); const h = c.createRadialGradient(-40, -50, 10, 0, 0, 125); h.addColorStop(0, '#ffffff'); h.addColorStop(1, '#d9cffa'); c.fillStyle = h; c.beginPath(); c.arc(0, 0, 120, 0, 7); c.fill(); c.restore(); }, { k: s, box, alpha, dk: 'rgba(70,40,160,.7)', rim: 'rgba(47,230,210,.9)' });
@@ -144,5 +206,5 @@ const K = (() => {
   // slow camera move: everything drawn inside fn is zoomed by z around (cx, cy)
   function cam(g, z, cx, cy, fn) { g.save(); g.translate(cx, cy); g.scale(z, z); g.translate(-cx, -cy); fn(); g.restore(); }
 
-  return { W, H, P, CL, LERP, EIO, E3, EBK, seg, R0, mk, glow, lit, sphere, bubble, bg, post, earth, EX, mixEx, features, head, bust, person, helmet, cam };
+  return { W, H, P, CL, LERP, EIO, E3, EBK, seg, R0, mk, glow, lit, sphere, bubble, bg, post, earth, EX, mixEx, features, head, bust, person, helmet, cam, rig, POSE, mixPose, walk };
 })();

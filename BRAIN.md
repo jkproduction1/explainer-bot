@@ -34,6 +34,8 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
   at y ≈ 1150 (above the IG/YouTube UI). `F.captions(max_words=3)` + `F.write(..., cap_style="brand")`. Not the generic CapCut look.
 - **Every object must read at first glance** (Jan, 2026-12-15: "looks like a stick"). If a shape isn't instantly recognisable
   (a half steering wheel, a strap), leave it out instead.
+- **Every shot has a real place** (Jan, 2026-12-15): a car is always on a road, at a pump or in a garage; a memo lies on a desk
+  in an office. A plain gradient/space background only for deliberate macro shots or the big re-hook moment.
 - **Places must read as places**: an interior fills the WHOLE frame with its cues (a car: door panel wrapping the window, roof
   liner + grab handle, A-pillar, dashboard corner, seat, armrest switches, mirror outside). Never an object on a plain coloured
   background pretending to be a room.

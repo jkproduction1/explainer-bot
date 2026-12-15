@@ -5,7 +5,7 @@
 //  - Ford designer Jim Moylan, rainstorm April 1986, pulled up on the wrong side, wrote a memo; first in the 1989 Ford Escort / Mercury Tracer:
 //    https://develop.motorbiscuit.com/what-does-arrow-on-your-dashboard-gas-gauge-actually-mean ; https://www.businesstoday.in/amp/latest/trends/photo/did-you-know-why-fuel-tank-arrows-exist-on-your-dashboard-540593-2026-07-02
 //  - the hose side of the pump icon doesn't consistently match the fuel door side: https://www.snopes.com/autos/techno/icon.asp
-const CUTS = [0, 5, 9, 18, 27, 33, 39, 44, 58, 63, 74, 82, 87, 99];
+const CUTS = [0, 5, 9, 18, 22, 26, 31, 45, 50, 55, 63, 68, 80];   // 13 shots
 const T0 = CUTS.map((i, k) => k ? S[i] - 0.1 : 0);
 const { P, EX, mixEx, EIO, E3, EBK, CL, seg, LERP } = K;
 
@@ -123,11 +123,20 @@ SHOTS[6] = (g, lt, u, t) => { g.fillStyle = '#07031a'; g.fillRect(0, 0, 1080, 19
     const a = EBK(seg(lt, .05, .45)); K.lit(g, c => { c.translate(540, 820); c.scale(a, a); c.font = '800 700px Bri'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = P.lime; c.fillText('?', 0, 0); }, { k: 2.4, glow: P.lime, gb: 60, box: [140, 300, 800, 1100] }); }); };
 // 8 CLOSE: wrong side, he gets soaked (rain pouring, water dripping, sad face)
 SHOTS[8] = (g, lt, u, t) => { const ig = g.createLinearGradient(0, 0, 0, 1920); ig.addColorStop(0, '#07031a'); ig.addColorStop(1, '#230a5e'); g.fillStyle = ig; g.fillRect(0, 0, 1080, 1920);
-  K.cam(g, 1.05 + .07 * u, 540, 900, () => { K.bust(g, { x: 540, y: 900, r: 240, rot: Math.sin(t * 2) * .03, ex: mixEx(EX.scared, EX.faint, seg(u, .3, .9)), t, arms: 0 });
+  K.cam(g, 1.05 + .07 * u, 540, 900, () => { K.lit(g, c => { c.fillStyle = '#4c2aa8'; c.fillRect(-100, 140, 1300, 70); }, { k: .8, box: [-100, 100, 1300, 160] }); g.save(); K.glow(g, '#fff3c4', 60); g.fillStyle = 'rgba(255,243,196,.85)'; g.fillRect(80, 210, 920, 12); g.restore(); pump(g, 900, 1500, 1.1, null); K.lit(g, c => { c.fillStyle = '#3b1d86'; c.fillRect(-100, 1500, 1300, 600); }, { k: 1, shadow: false, box: [-100, 1400, 1300, 700] });
+    K.bust(g, { x: 540, y: 900, r: 240, rot: Math.sin(t * 2) * .03, ex: mixEx(EX.scared, EX.faint, seg(u, .3, .9)), t, arms: 0 });
     const R = K.R0(5); for (let i = 0; i < 14; i++) { const q = ((t * 1.3 + R()) % 1); K.sphere(g, 380 + R() * 320, 640 + q * 700, 10 + R() * 8, '#dffcff', '#4f8fc9', 1 - q); } });
   rain(g, t, 260); };
 // 9 OFFICE: back at his desk he writes the memo; a sketch of the gauge with the arrow on the paper
-SHOTS[9] = (g, lt, u, t) => { K.bg(g, t, 41); K.cam(g, 1.04 + .07 * u, 540, 960, () => { const w = EIO(seg(u, .05, .8));
+SHOTS[9] = (g, lt, u, t) => { const wg = g.createLinearGradient(0, 0, 0, 1920); wg.addColorStop(0, '#3b2390'); wg.addColorStop(1, '#2a1466'); g.fillStyle = wg; g.fillRect(0, 0, 1080, 1920);
+  K.cam(g, 1.04 + .07 * u, 540, 960, () => { const w = EIO(seg(u, .05, .8));
+    // office wall: a window with rain outside, a desk lamp, a pinned sketch
+    g.save(); g.beginPath(); g.roundRect(600, 160, 400, 520, 20); g.clip(); const sg = g.createLinearGradient(0, 160, 0, 680); sg.addColorStop(0, '#07031a'); sg.addColorStop(1, '#230a5e'); g.fillStyle = sg; g.fillRect(600, 160, 400, 520); rain(g, t, 90); g.restore();
+    K.lit(g, c => { c.strokeStyle = '#cfc4f5'; c.lineWidth = 26; c.beginPath(); c.roundRect(600, 160, 400, 520, 20); c.stroke(); c.lineWidth = 14; c.beginPath(); c.moveTo(800, 160); c.lineTo(800, 680); c.moveTo(600, 420); c.lineTo(1000, 420); c.stroke(); }, { k: .8, box: [560, 120, 480, 600] });
+    K.lit(g, c => { c.fillStyle = '#fff8ff'; c.save(); c.translate(250, 400); c.rotate(.06); c.fillRect(-120, -150, 240, 300); c.restore(); }, { k: .6, box: [100, 220, 300, 360] });
+    g.save(); g.translate(250, 400); g.rotate(.06); g.strokeStyle = '#4c2aa8'; g.lineWidth = 6; g.beginPath(); g.roundRect(-80, -100, 160, 90, 30); g.stroke(); g.fillStyle = P.pink; g.beginPath(); g.arc(0, -160, 14, 0, 7); g.fill(); g.restore();
+    K.lit(g, c => { c.strokeStyle = '#14072e'; c.lineWidth = 22; c.lineCap = 'round'; c.beginPath(); c.moveTo(140, 1180); c.lineTo(200, 900); c.lineTo(330, 830); c.stroke(); c.fillStyle = '#14072e'; c.beginPath(); c.moveTo(300, 790); c.lineTo(420, 820); c.lineTo(360, 900); c.closePath(); c.fill(); }, { k: .8, rim: 'rgba(255,243,196,.7)', box: [80, 740, 400, 480] });
+    g.save(); g.globalCompositeOperation = 'lighter'; const lg = g.createRadialGradient(380, 900, 10, 420, 1050, 500); lg.addColorStop(0, 'rgba(255,243,196,.45)'); lg.addColorStop(1, 'rgba(255,243,196,0)'); g.fillStyle = lg; g.fillRect(0, 700, 1080, 900); g.restore();
     K.lit(g, c => { c.fillStyle = '#4c2aa8'; c.beginPath(); c.roundRect(-100, 1180, 1280, 900, 40); c.fill(); }, { k: 1.2, rim: 'rgba(183,155,255,.6)', box: [-200, 1080, 1480, 1000] });
     K.lit(g, c => { c.translate(560, 1000); c.rotate(-.06); c.fillStyle = '#fff8ff'; c.fillRect(-300, -380, 600, 760); }, { k: 1.2, box: [180, 560, 760, 880] });
     g.save(); g.translate(560, 1000); g.rotate(-.06); g.fillStyle = '#14072e'; g.font = '800 54px Bri'; g.fillText('MEMO', -250, -300); g.font = '600 30px Inter'; g.fillStyle = '#4c2aa8';
@@ -135,9 +144,9 @@ SHOTS[9] = (g, lt, u, t) => { K.bg(g, t, 41); K.cam(g, 1.04 + .07 * u, 540, 960,
     g.save(); g.globalAlpha = seg(w, .6, 1); g.translate(0, 140); g.scale(.4, .4); g.strokeStyle = '#14072e'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 300, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.fillStyle = P.lime; g.beginPath(); g.moveTo(130, 40); g.lineTo(60, 0); g.lineTo(60, 80); g.closePath(); g.fill(); g.restore(); g.restore();
     K.lit(g, c => { c.strokeStyle = P.skin; c.lineWidth = 60; c.lineCap = 'round'; c.beginPath(); c.moveTo(1150, 1500); c.quadraticCurveTo(900, 1250, 560 + 200 * w, 860 + 220 * w); c.stroke(); c.strokeStyle = '#14072e'; c.lineWidth = 16; c.beginPath(); c.moveTo(560 + 200 * w, 860 + 220 * w); c.lineTo(620 + 200 * w, 800 + 220 * w); c.stroke(); }, { k: 1, dk: 'rgba(190,40,120,.6)', rim: 'rgba(47,230,210,.8)' }); }); };
 // 10 1989: the first car with the arrow drives out, the gauge pops above it
-SHOTS[10] = (g, lt, u, t) => { K.bg(g, t, 43); K.cam(g, 1.02 + .06 * u, 540, 960, () => { const p = EIO(seg(lt, 0, 1));
+SHOTS[10] = (g, lt, u, t) => { K.cam(g, 1.02 + .06 * u, 540, 960, () => { const p = EIO(seg(lt, 0, 1)); stationTop(g, t, 1, 540, 1150, 0);
     g.save(); g.font = '800 150px Bri'; g.textAlign = 'center'; g.fillStyle = '#fff8ff'; K.glow(g, 'rgba(7,3,26,.9)', 30); g.fillText('1989', 540, 420); g.restore();
-    carTop(g, 540, 1300 - 200 * p, .8, 0, 1, 1); gauge(g, 540, 720, .5 * EBK(seg(lt, .2, .6)) + .001, t, 1, 1); }); };
+    carTop(g, 540, 1300 - 260 * p, .9, 0, 1, 1); K.lit(g, c => { c.fillStyle = '#0d0330'; c.beginPath(); c.arc(540, 700, 190 * EBK(seg(lt, .2, .6)) + 1, 0, 7); c.fill(); }, { k: 1, box: [320, 480, 440, 440] }); gauge(g, 540, 700, .5 * EBK(seg(lt, .2, .6)) + .001, t, 1, 1); }); };
 // 11 TODAY: a wall of dashboards, every one with its arrow lit
 SHOTS[11] = (g, lt, u, t) => { g.fillStyle = '#0d0330'; g.fillRect(0, 0, 1080, 1920); K.cam(g, 1.25 - .2 * EIO(u), 540, 900, () => {
     for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) { const i = r * 3 + c, on = seg(lt, i * .05, i * .05 + .2); gauge(g, 200 + c * 340, 320 + r * 330, .42, t + i, on, (i % 2) ? 1 : -1); } }); };
@@ -145,6 +154,7 @@ SHOTS[11] = (g, lt, u, t) => { g.fillStyle = '#0d0330'; g.fillRect(0, 0, 1080, 1
 SHOTS[12] = (g, lt, u, t) => { g.fillStyle = '#0d0330'; g.fillRect(0, 0, 1080, 1920); K.cam(g, 2.3 + .2 * u, 500, 900, () => { gauge(g, 540, 810, 1.15, t, 0, 1);
     const a = seg(lt, .25, .6); if (a > 0) { const k = EBK(a); K.lit(g, c => { c.translate(470, 950); c.scale(k, k); c.strokeStyle = P.pink; c.lineWidth = 16; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, 80, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-56, -56); c.lineTo(56, 56); c.stroke(); }, { k: .6, glow: P.pink, gb: 30, box: [325, 805, 290, 290], alpha: CL(a * 3) }); } }); };
 SHOTS[13] = SHOTS[0];
-for (let i = 0; i < CUTS.length; i++) if (!SHOTS[i]) SHOTS[i] = SHOTS[i < 3 ? 0 : i < 7 ? 3 : 7];
+const ORDER = [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+
 function SCENE(g, t) { let k = 0; for (let i = 0; i < T0.length; i++) if (t >= T0[i]) k = i;
-  const lt = t - T0[k], d = (k + 1 < T0.length ? T0[k + 1] : DUR) - T0[k]; SHOTS[k](g, lt, CL(lt / d), t); K.post(g, t); }
+  const lt = t - T0[k], d = (k + 1 < T0.length ? T0[k + 1] : DUR) - T0[k]; SHOTS[ORDER[k]](g, lt, CL(lt / d), t); K.post(g, t); }

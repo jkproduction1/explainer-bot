@@ -7,11 +7,8 @@ from house import Film
 
 W = HERE.parent.parent / "work" / "space01"
 F = Film(W, (HERE / "script.txt").read_text(), W / "assets" / "voice.json", tail=1.4)
-F.headline("What happens to your body", "in space ", "without a suit", "?", until=F.S[10] - 0.3)
-F.captions(first=10, last=54)
-F.endcard(at=F.S[55] - 0.1)
-F.sfx.append((F.S[55] - 0.1, "pop"))
-for i in (10, 14, 24, 32, 39, 47, 55):   # a soft whoosh on every cut
+F.captions(max_words=3)
+for i in (5, 16, 20, 25, 30, 38, 41, 45, 57):   # a soft whoosh on every cut
     F.sfx.append((F.S[i] - 0.14, "whoosh"))
 F.write((HERE / "scenes.js").read_text())
-print("CUTS", [round(F.S[i] - 0.1, 2) if i else 0 for i in (0, 10, 14, 24, 32, 39, 47, 55)])
+

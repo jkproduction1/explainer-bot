@@ -6,7 +6,7 @@
 //    recompression (1950s-60s research); 1965 NASA chamber accident: unconscious in 14 s, saliva on the tongue began to boil:
 //    https://aerospaceweb.org/question/atmosphere/q0291.shtml
 // 12 shots, a cut every 2-3 s on the voice, camera distance changes shot to shot (wide -> close -> detail).
-const CUTS = [0, 10, 14, 24, 32, 39, 47, 55];   // 8 shots on Brian's voice (~2-3 s each)
+const CUTS = [0, 5, 16, 20, 25, 30, 38, 41, 45, 57];   // 10 shots, one every ~2 s, on Brian's voice
 const T0 = CUTS.map((i, k) => k ? S[i] - 0.1 : 0);
 const { P, EX, mixEx, EIO, E3, EBK, CL, seg, LERP } = K;
 const lungLobe = (c, cx, cy, s, d) => { c.moveTo(cx + d * 22 * s, cy - 170 * s); c.bezierCurveTo(cx + d * 150 * s, cy - 200 * s, cx + d * 200 * s, cy + 50 * s, cx + d * 176 * s, cy + 170 * s); c.bezierCurveTo(cx + d * 120 * s, cy + 226 * s, cx + d * 34 * s, cy + 196 * s, cx + d * 26 * s, cy + 120 * s); c.closePath(); };
@@ -113,6 +113,10 @@ const SHOTS = [
       K.lit(g, c => { c.strokeStyle = '#cfc4f5'; c.lineWidth = 30; c.beginPath(); c.arc(850, 400, 140, 0, 7); c.stroke(); }, { k: .9, box: [670, 220, 360, 360], dk: 'rgba(70,40,160,.8)' });
       K.person(g, { x: 480, y: 820 + Math.sin(t * 2.2) * 8, rot: -.04, sc: 1.0, sw: .25 * (1 - seg(u, 0, .6)), ex: mixEx(EX.faint, EX.relief, seg(u, .1, .5)), t }); }); },
 ];
-const SHOTS8 = [SHOTS[0], SHOTS[2], SHOTS[4], SHOTS[5], SHOTS[6], SHOTS[9], SHOTS[10], SHOTS[11]];
+const SHOTS8 = [SHOTS[0], SHOTS[1], SHOTS[2], SHOTS[3], SHOTS[4], SHOTS[5], SHOTS[8], SHOTS[9], SHOTS[10], SHOTS[7]];
+// countdown HUD: 15 -> 0 in real seconds from frame 0 (the hook), gone once the rescue starts
+function hud(g, t) { if (t >= T0[8]) return; const left = Math.max(0, 15 * (1 - t / T0[6])), p = left / 15, x = 540, y = 250, r = 92;
+  ring(g, x, y, r, 18, p, left < 5 ? P.pink : P.lime);
+  g.save(); g.font = '800 92px Bri'; g.textAlign = 'center'; g.textBaseline = 'middle'; K.glow(g, left < 5 ? P.pink : P.lime, 30); g.fillStyle = '#fff8ff'; g.fillText(String(Math.ceil(left)), x, y + 4); g.restore(); }
 function SCENE(g, t) { let k = 0; for (let i = 0; i < T0.length; i++) if (t >= T0[i]) k = i;
-  const lt = t - T0[k], d = (k + 1 < T0.length ? T0[k + 1] : DUR) - T0[k]; SHOTS8[k](g, lt, CL(lt / d), t); K.post(g, t); }
+  const lt = t - T0[k], d = (k + 1 < T0.length ? T0[k + 1] : DUR) - T0[k]; SHOTS8[k](g, lt, CL(lt / d), t); hud(g, t); K.post(g, t); }

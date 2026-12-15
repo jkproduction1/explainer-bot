@@ -13,13 +13,14 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
   space, "what's inside", Pisa / tattoo / Hindenburg 87k in a day).
 
 ## 2. Structure of every video
-1. **Hook = the strongest moment of the video, always** (Jan, 2026-12-15). A question in the first second, on screen as the headline from frame 0 and spoken as the first words; the first frame already shows something surprising.
+1. **Hook = the strongest moment of the video, always** (Jan, 2026-12-15). Spoken in 2nd person ("If you ever…", "You have about…") from frame 0, the first frame already mid-action. No headline text on screen (Zack D. Films analysis, 2026-12-15).
+   Best-pulling shape: **"If you ever ___, do/don't ___"** (survival, the right move is the opposite of instinct) → why instinct fails → "But…" → the steps, one every 1–2 s → loop. A visible **countdown HUD** (real seconds) when the topic has a time limit.
 2. The story in 3–4 beats. Every beat is SHOWN by the picture (see §4), the voice only names it.
 3. **The answer at the end** (the payoff the hook promised).
 4. **No "Follow" ending** (Jan, 2026-12-15). The video is built to **loop**: the last line and the last frame lead straight back into the first one (e.g. the answer ends on the hook's image, or the last sentence finishes with the first words), so viewers watch it twice.
 - Voice (ElevenLabs, Brian) + word-by-word captions + music under the voice, always. Music is quiet: clearly under the voice (Jan: quieter than space01).
 - Nothing ever stands still: slow camera push-in, floating, drifting particles, twinkling stars.
-- **A cut every 2–3 s** (Jan, 2026-11-14: attention). A 25 s video = 10–12 shots, cut on the voice (`CUTS` = word indices in
+- **A new shot every ~2 s, something changes every 1–2 s** (Jan, 2026-11-14 + Zack analysis 2026-12-15). A 25 s video = 10–12 shots, cut on the voice (`CUTS` = word indices in
   scenes.js). **Change the camera distance from shot to shot**: wide → close → detail → wide; go close whenever the emotion
   matters, because a face is read before anything else. Inside each shot keep a slow push-in or drift.
 - **Show the whole character** (Jan, 2026-11-14). When a person is in the shot, the whole body is in frame (head to feet),
@@ -29,6 +30,14 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
   hold, gasp, faint, out, relief; `K.mixEx(a, b, t)`); add new expressions to the kit when a topic needs them.
 - Stills of every shot go to Jan BEFORE the full render (he wants still references first for anything new).
 
+- **Captions** (Jan, 2026-12-15): Bricolage 800, white, no outline/box, 3 words at a time, the spoken word gets a lime underline;
+  at y ≈ 1150 (above the IG/YouTube UI). `F.captions(max_words=3)` + `F.write(..., cap_style="brand")`. Not the generic CapCut look.
+- **Every object must read at first glance** (Jan, 2026-12-15: "looks like a stick"). If a shape isn't instantly recognisable
+  (a half steering wheel, a strap), leave it out instead.
+- **Places must read as places**: an interior fills the WHOLE frame with its cues (a car: door panel wrapping the window, roof
+  liner + grab handle, A-pillar, dashboard corner, seat, armrest switches, mirror outside). Never an object on a plain coloured
+  background pretending to be a room.
+
 ## 3. Facts (hard rule)
 - Every number and claim is checked against reliable sources (space agencies, universities, Britannica, peer-reviewed or
   well-sourced science journalism) BEFORE the script is written. No invented numbers. If sources disagree, say the range
@@ -36,7 +45,9 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
 - Sources go into `post.json` → `sources` (publish.py refuses a video without them) and as a comment at the top of scenes.js.
   Jan sees them in the Telegram approval message.
 
-## 4. Look: "lit flat-science" (hf/kit/kit.js) — approved by Jan 2026-11-14
+## 4. Look: "lit flat-science" (hf/kit/kit.js) — approved by Jan 2026-11-14, re-confirmed 2026-12-15
+- Tested and rejected 2026-12-15: realistic Blender characters, warm studio, "Field Notes" engraving, documentary relief,
+  faceless mannequins. Our cartoon character in this kit is the channel's look; don't drift back to those.
 - Flat vector shapes drawn in code, then **lit**: bevel highlight from a key light top-left, core shadow bottom-right,
   teal rim light, soft drop shadows between layers, light bloom, vignette, grain, out-of-focus dust. It should read as an
   After Effects animation, not as flat stickers. Use `K.lit()` for every solid shape.

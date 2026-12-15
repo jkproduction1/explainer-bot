@@ -51,7 +51,8 @@ def _elevenlabs(text: str, mp3: Path, voice_id: str | None = None):
               "voice_settings": {
                   "stability": float(os.getenv("EL_STABILITY", config.EL_STABILITY)),
                   "similarity_boost": float(os.getenv("EL_SIMILARITY", config.EL_SIMILARITY)),
-                  "style": 0.0, "use_speaker_boost": True}},
+                  "style": 0.0, "use_speaker_boost": True,
+                  "speed": float(os.getenv("EL_SPEED", config.EL_SPEED))}},
         timeout=120,
     )
     if r.status_code >= 400:

@@ -56,6 +56,8 @@ def account_ids() -> dict:
         raise RuntimeError("IG_USERNAME is not set (repo Variables). Refusing to post.")
     if config.TIKTOK_USERNAME:
         want["tiktok"] = config.TIKTOK_USERNAME
+    if config.YOUTUBE_USERNAME:
+        want["youtube"] = config.YOUTUBE_USERNAME
     data = _z("GET", "/accounts")
     accounts = data.get("accounts") or data.get("data") or (data if isinstance(data, list) else [])
     out = {}
@@ -92,17 +94,23 @@ def next_slot(taken: set) -> datetime:
     return now
 
 
-def schedule(folder: Path, when: datetime, trial: bool = False) -> dict:
+def schedule(folder: Path, when: datetime, trial: bool = False) -> list:
+    """Two audio versions of the same video (Jan, 2026-12-15):
+      video_ig.mp4 = popular film/piano music, for Instagram (+ TikTok)   (falls back to video.mp4)
+      video.mp4    = licensed music (YouTube Audio Library CC-BY), for YouTube Shorts (monetization)
+    So IG/TikTok and YouTube go out as two separate posts at the same time."""
     ids = account_ids()  # first: refuse before uploading anything if the accounts are not pinned/found
     caption = (folder / "caption.txt").read_text(encoding="utf-8")[:2200]
-    video_url = upload(folder / "video.mp4", "video/mp4")
+    cap_yt = (folder / "caption_yt.txt").read_text(encoding="utf-8")[:4900] if (folder / "caption_yt.txt").exists() else caption
+    ig_file = folder / "video_ig.mp4" if (folder / "video_ig.mp4").exists() else folder / "video.mp4"
+    ig_url = upload(ig_file, "video/mp4")
     cover = upload(folder / "cover.jpg", "image/jpeg") if (folder / "cover.jpg").exists() else None
     psd = {"shareToFeed": True}
     if cover:
         psd["instagramThumbnail"] = cover
     if trial:
         psd["trialParams"] = {"graduationStrategy": "SS_PERFORMANCE"}
-    body = {"content": caption, "mediaItems": [{"type": "video", "url": video_url}],
+    body = {"content": caption, "mediaItems": [{"type": "video", "url": ig_url}],
             "scheduledFor": when.isoformat(),
             "platforms": [{"platform": "instagram", "accountId": ids["instagram"], "platformSpecificData": psd}]}
     if "tiktok" in ids:
@@ -113,14 +121,24 @@ def schedule(folder: Path, when: datetime, trial: bool = False) -> dict:
             "commercialContentType": "none",     # paid deals -> "brand_content"
             "content_preview_confirmed": True, "express_consent_given": True,
             **({"video_cover_image_url": cover} if cover else {})}
-    return _z("POST", "/posts", json=body)
+    out = [_z("POST", "/posts", json=body)]
+    if "youtube" in ids:  # NOT TESTED YET: first YouTube post shows whether Zernio accepts these fields
+        meta = json.loads((folder / "meta.json").read_text()) if (folder / "meta.json").exists() else {}
+        yt_url = upload(folder / "video.mp4", "video/mp4")
+        yopt = {"title": (meta.get("topic") or folder.name)[:95] + " #shorts", "visibility": "public",
+                "madeForKids": False, "containsSyntheticMedia": False}
+        out.append(_z("POST", "/posts", json={
+            "content": cap_yt, "mediaItems": [{"type": "video", "url": yt_url}], "scheduledFor": when.isoformat(),
+            "platforms": [{"platform": "youtube", "accountId": ids["youtube"],
+                           "platformSpecificData": yopt, "platformOptions": yopt}]}))
+    return out
 
 
 def fetch_video(name: str) -> Path:
     dest = Path("dl") / name
     dest.mkdir(parents=True, exist_ok=True)
     subprocess.run(["git", "fetch", "-q", "origin", "+videos:refs/remotes/origin/videos"], check=True)
-    for f in ("video.mp4", "cover.jpg", "caption.txt", "meta.json"):
+    for f in ("video.mp4", "video_ig.mp4", "cover.jpg", "caption.txt", "caption_yt.txt", "meta.json"):
         r = subprocess.run(["git", "show", f"origin/videos:{name}/{f}"], capture_output=True)
         if r.returncode == 0:
             (dest / f).write_bytes(r.stdout)
@@ -190,10 +208,10 @@ def main():
             when = next_slot(taken)
             res = schedule(folder, when, trial=action == "tr")
             taken.add(when.isoformat())
-            posted.append({"name": name, "when": when.isoformat(), "post_id": (res.get("post") or {}).get("_id")})
+            posted.append({"name": name, "when": when.isoformat(), "post_ids": [(r.get("post") or {}).get("_id") for r in res]})
             clear_buttons()
             kind = "🧪 Trial reel" if action == "tr" else "✅ Naplánováno"
-            where = f"Instagram @{config.IG_USERNAME}" + (f" + TikTok @{config.TIKTOK_USERNAME}" if config.TIKTOK_USERNAME else "")
+            where = f"Instagram @{config.IG_USERNAME}" + (f" + TikTok @{config.TIKTOK_USERNAME}" if config.TIKTOK_USERNAME else "") + (f" + YouTube @{config.YOUTUBE_USERNAME}" if config.YOUTUBE_USERNAME else "")
             telegram.notify(f"{kind} ({where}): "
                             f"{when:%d.%m. %H:%M}\n{name}")
         except Exception as e:

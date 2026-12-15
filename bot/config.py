@@ -13,6 +13,8 @@ CHANNEL_LABEL = "🔬 EXPLAINER"
 # Set them in GitHub: Settings > Secrets and variables > Actions > Variables (IG_USERNAME, TIKTOK_USERNAME), without "@".
 IG_USERNAME = os.getenv("IG_USERNAME", "").strip().lstrip("@").lower()
 TIKTOK_USERNAME = os.getenv("TIKTOK_USERNAME", "").strip().lstrip("@").lower()
+# YouTube channel handle (without @). Optional: YouTube Shorts join once it is set and connected in Zernio.
+YOUTUBE_USERNAME = os.getenv("YOUTUBE_USERNAME", "").strip().lstrip("@").lower()
 
 # ElevenLabs voice: "Brian" (deep, calm American narrator; Jan picked it 2026-12-15, own voice, not the first channel's)
 EL_VOICE = "nPczCjzI2devNBz1zQrb"

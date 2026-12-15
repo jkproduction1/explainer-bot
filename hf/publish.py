@@ -35,10 +35,15 @@ else:  # first video ever: start the branch
     run("git", "rm", "-rfq", ".", cwd=wt)
 d = wt / folder
 d.mkdir()
-shutil.copy(mp4, d / "video.mp4")
+shutil.copy(mp4, d / "video.mp4")                       # licensed music -> YouTube
+ig = mp4.with_name("final_ig.mp4")                            # popular music -> Instagram (made by hf/remix.py)
+if ig.exists():
+    shutil.copy(ig, d / "video_ig.mp4")
 run("ffmpeg", "-v", "error", "-y", "-ss", str(post.get("cover_at", 1.0)), "-i", str(d / "video.mp4"),
     "-frames:v", "1", "-q:v", "3", str(d / "cover.jpg"))
 (d / "caption.txt").write_text(post["caption"].strip() + "\n", encoding="utf-8")
+credit = post.get("music_credit_yt", "").strip()   # CC-BY credit line, e.g. "Music: Title by Artist (YouTube Audio Library, CC BY 4.0)"
+(d / "caption_yt.txt").write_text(post["caption"].strip() + ("\n\n" + credit if credit else "") + "\n", encoding="utf-8")
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                             str(d / "video.mp4")], capture_output=True, text=True).stdout.strip())
 meta = {"name": name, "topic": post["topic"], "summary_cs": post["summary_cs"], "sources": post["sources"],

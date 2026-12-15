@@ -65,6 +65,11 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
 7. Jan taps ✅ / 🧪 / ❌ in Telegram; **Post approved videos** schedules it through Zernio.
 
 ## 6. Posting and safety
+- **Two audio versions of every video** (Jan, 2026-12-15): `video_ig.mp4` with popular film/piano music for Instagram
+  (Hans Zimmer, Max Richter, Clint Mansell, Einaudi, Yann Tiersen type: slow build, peak on the answer) made with
+  `hf/remix.py`, and `video.mp4` with licensed music for YouTube Shorts (monetization goal): only YouTube Audio Library tracks
+  with a Creative Commons (CC BY) licence, credit line in `post.json` → `music_credit_yt`. The poster sends them as two
+  separate posts at the same time. Music library: `music/` + `music/tracks.json` (note licence + credit per track).
 - Nothing is ever posted without Jan's ✅ in Telegram. Claude never posts, never touches API keys or secrets.
 - Every Telegram message starts with **🔬 EXPLAINER** so it cannot be mixed up with the first channel.
 - Instagram only for now (Jan, 2026-11-14); TikTok joins when the Variable TIKTOK_USERNAME is set. The poster posts ONLY to the pinned usernames and refuses otherwise

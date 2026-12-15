@@ -57,6 +57,7 @@ jobs:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           IG_USERNAME: ${{ vars.IG_USERNAME }}
           TIKTOK_USERNAME: ${{ vars.TIKTOK_USERNAME }}
+          YOUTUBE_USERNAME: ${{ vars.YOUTUBE_USERNAME }}
           POST_SLOTS: ${{ vars.POST_SLOTS || '18:00' }}
           POST_NOW: ${{ github.event.inputs.now || 'false' }}
         run: |

@@ -18,6 +18,7 @@ Pravidla a postup: **BRAIN.md**. Stavebnice vzhledu: `hf/kit/kit.js` (jen kód, 
 |---|---|
 | `IG_USERNAME` | `oohgoodquestion` |
 | `TIKTOK_USERNAME` | `oohgoodquestion` |
+| `YOUTUBE_USERNAME` | handle YouTube kanálu bez @ (volitelné, Shorts) |
 | `POST_SLOTS` | volitelné, např. `18:00` nebo `09:00,18:00` (čas Praha) |
 
 Dokud nejsou vyplněné oba účty, nic se nepostuje (pojistka: bot postuje jen na tyhle dva účty).

@@ -1,0 +1,179 @@
+# PLAYBOOK — how every @oohgoodquestion video is made
+
+Read this before every video, top to bottom. BRAIN.md holds the channel rules and the look; this file holds the
+**method**: how to pick a topic, write the script, build tension, cut it, package it and learn from it.
+Built from: the Zack D. Films frame-by-frame analysis (5 videos, 2026-12-15), the Mr Omi tutorial, public Shorts
+data (sources at the bottom) and Jan's notes on every video. When Jan corrects something, it goes in here the same day.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 0. The one sentence
+
+**Something happens to YOUR body / YOUR life, we show it from a place you can never see, the tension rises every
+second, the answer lands at the very end, and the last word drops you back into the first frame.**
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 1. Topic: the 5-point filter (a topic needs at least 4/5, ideally 5/5)
+
+| # | Test | Why it holds people |
+|---|------|---------------------|
+| 1 | **It happens to YOU** (your body, your car, your kitchen, your flight) | self-relevance: the brain can't ignore "this could be me" |
+| 2 | **We show what you can never see** (inside the body, inside the door, slowed down, from above) | the payoff is visual, not words; you have to watch to get it |
+| 3 | **A myth or a twist** (instinct says A, the truth is B) | the "But…" turn is the re-hook in the middle |
+| 4 | **Mild fear, disgust or danger** ("sweaty palms": a blade near skin, water rising, pressure building) | threat is the strongest attention driver; keep it PG, never gore |
+| 5 | **It can loop** (the last beat leads straight back into the first frame) | rewatches count; a closed loop turns one watch into several |
+
+Plus two hard gates: **science or medicine explains it** (Jan wants real science, not trivia, not history dates),
+and **the facts are verifiable** from a primary source (study, health agency, safety agency, university).
+
+Topic shapes that pass the filter most often:
+- **"What happens to your body when / if you…"** (cracking knuckles, holding a sneeze, space without a suit)
+- **"How X actually works on you"** (stitches, a cast saw, braces, a tattoo, anaesthesia) ← Zack's biggest short ever
+- **"If you ever ___, don't ___"** (survival; the right move is the opposite of instinct: car in water, rip current, ice)
+- **"Why you can't ___"** (tickle yourself, drink seawater, hum with your nose closed)
+
+Topic shapes that fail: dates and inventors' names, brand history, general trivia, anything that needs a narrator
+to "tell" instead of a picture to "show", anything a viewer can't picture happening to them.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 2. Structure: the beat sheet (times for a ~25 s video; scale proportionally)
+
+| Time | Beat | What it does | Rules |
+|------|------|--------------|-------|
+| 0.0–1.5 s | **HOOK** | open loop + stakes | 2nd person ("You…", "If you ever…", "Look at your…"). First frame already MID-ACTION and showing the danger/object. Speech starts at 0.0 s. No title card, no logo, no intro. |
+| 1.5–5 s | **INSTINCT** | what everyone thinks or does | "Most people…" / "Your first move is…" — and why it fails (pressure, physics, biology). |
+| 5–8 s | **TURN** ("But…") | the re-hook | the surprising truth; a hard visual change (new place, zoom inside). This is where swipers who stayed get rewarded. |
+| 8–20 s | **ESCALATION** | tension rises, the answer is earned | one step per 1–2 s, each step a NEW image. Tension tools (§3) stack up: timer runs, camera pushes closer, sound rises. |
+| 20–24 s | **PAYOFF** | the answer / the relief | the thing we promised in the hook, shown, not told. End as soon as the question is answered. |
+| last 0.5–1 s | **LOOP WORD** | drops back into the hook | only a connector: "So…", "But…", "And…". NEVER repeat the hook sentence (it would play twice on loop). |
+
+Length: we don't know yet what wins for us. Test **~10 s (tip)**, **~25 s (standard)** and **~40 s (story)** and let
+the numbers decide (§8). Public data points both ways: short ones loop more, 40 s+ ones were more engaging.
+
+Open question at the TURN ("But who…?", "So where does it go?", "So why doesn't it cut you?") = the re-hook. Every
+video needs one open question that is only answered in the PAYOFF.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 3. Tension toolkit ("sweaty palms")
+
+Use at least 3 in every video. Stack them in the ESCALATION.
+
+1. **Ticking clock**: a visible countdown HUD in real seconds when the topic has a time limit (60 s car, 15 s space).
+   Last 5 s turn pink.
+2. **Danger close to the body**: the blade an inch from the skin, the water at the window line, the needle at the
+   finger. Hold it in frame a beat longer than is comfortable (0.6–1.0 s) before the relief.
+3. **Camera pushes in** as the danger grows; each shot slightly closer than the last. Pull out only on relief.
+4. **The point of no return**: name it ("after this, even the window won't open").
+5. **Near miss**: almost — then the twist saves you (the saw touches skin… and it doesn't cut).
+6. **Withhold the answer**: ask in the TURN, answer only in the PAYOFF. Never answer early.
+7. **Body reactions on our character**: faces change with the beat (neutral → scared → gasp → relief). Hands to throat,
+   eyes wide, sweat drops. The face IS the viewer's feeling.
+8. **Sound**: a low heartbeat or rising drone under the escalation, a sharp hit on the reveal, silence-gap of
+   ≤ 0.25 s right before the payoff word (the only allowed "pause").
+9. **Stakes in numbers** only if they are real and sourced ("60 seconds", "5 feet in 8 seconds").
+
+Never: real gore, real injuries, real people, anything that would make IG/YouTube limit the video.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 4. Script rules
+
+- Simple English (Jan's rule): short words, short sentences, a 12-year-old in India understands every line.
+- Brian at speed 1.05 ≈ **3.2 words per second**. 10 s ≈ 32 words, 25 s ≈ 80 words, 40 s ≈ 125 words.
+- Every sentence must either raise a question or answer one. Cut any line that only fills time
+  (Jan cut "It's been trying to tell you something for years" — filler).
+- No dates, inventors, company names unless they ARE the twist.
+- No CTA ("follow", "comment", "share"). The loop is the ending.
+- Hook line ≤ 8 words. The hook must make sense with the sound off (captions) AND without the picture (voice).
+- Write the hook last: after the payoff is clear, write the hook as the question that payoff answers.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 5. Visual rules (short version; details in BRAIN.md §2/§4)
+
+- Look: hf/kit "lit flat-science" (bevel, rim light, soft shadows, violet/lime palette, our faceless-free cartoon character).
+- A new shot every ~2 s; something moves or changes every 1–2 s; the camera is never still.
+- **Every shot has a real place** (a car on a road / at a pump, a memo on a desk). Plain background only for deliberate
+  macro shots and the big re-hook moment.
+- **Every object reads at first glance.** If it could be "a stick", leave it out.
+- Characters stand ON the ground with a contact shadow; full body unless the shot is a deliberate close-up.
+- Show, don't label. Text in the scene only for one key word or number per video.
+- Captions: Bricolage 800, white, lime underline on the spoken word, 3 words, y ≈ 1150.
+- Loop: the last frame must flow into frame 0 (same object, same framing direction).
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 6. Sound
+
+- Voice: ElevenLabs Brian, speed 1.05, no gaps > 0.25 s.
+- SFX on EVERY cut (whoosh) + hits on reveals + a texture layer per scene (rain, water, engine, heartbeat).
+- Music: audible but under the voice (sidechain-ducked, hf/remix.py). IG version: the viral cinematic track;
+  YouTube version: licensed track only.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 7. Packaging
+
+- **IG caption**: one line that restates the stakes + why to send it to someone. ≤ 4 hashtags.
+- **YouTube title** (`yt_title`): the hook as a curiosity phrase, ≤ 60 characters, + one emoji, ends with #shorts.
+  The title does the thumbnail's job in Shorts.
+- **YouTube description** (`yt_description`): 2 plain sentences with the key fact + the source, then 3–4 hashtags.
+- Post time: one video a day, 18:00 Prague (US morning, India evening).
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 8. Measure and learn (every video, 48 h after posting)
+
+Record in data/learnings.md, one line per video:
+`date | slug | length | topic shape | hook line | viewed-vs-swiped % | avg % viewed | views 48h | subs gained | note`
+
+Read it like this:
+- **viewed vs swiped low** → the hook/first frame failed. Fix the first 1.5 s, not the rest.
+- **viewed high, avg % viewed low** → the middle sags. Find the drop in the retention graph; that beat was filler.
+- **avg % viewed > 100 %** → it loops. Copy that ending style.
+- After every 10 videos: compare topic shapes and lengths; double down on the winner, drop the loser.
+
+Targets (public benchmarks): the median Short holds ~45 % average view-through; the top 10 % hold ~91 %.
+We aim for top 10 %.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 9. Pre-flight checklist (before every render — all must be YES)
+
+- [ ] Topic passes ≥ 4/5 of the filter, has a science explanation and sourced facts (sources in scenes.js + post.json)
+- [ ] Hook: 2nd person, ≤ 8 words, speech at 0.0 s, first frame mid-action with the danger visible
+- [ ] One open question at the TURN, answered only in the PAYOFF
+- [ ] ≥ 3 tension tools used
+- [ ] No filler line; no dates/names unless they are the twist; no CTA
+- [ ] Ends on a connector word; nothing repeats the hook sentence
+- [ ] New shot every ~2 s, real place in every shot, every object readable, characters on the ground
+- [ ] Captions visible from frame 0 (checked on a rendered frame at 0.3 s)
+- [ ] post.json has caption, yt_title, yt_description, sources
+- [ ] Stills shown to Jan and approved before the full render
+
+---------------------------------------------------------------------------------------------------------------------
+
+## 10. Log of Jan's corrections (newest first; each one is now a rule above)
+
+- 2026-12-15 fuel01: history (1986/Ford/1989) is filler for a tip — cut; "left/right" is obvious — cut; the pump-hose
+  myth confused people — replaced with a relatable payoff (rental cars); end ONLY on "So…".
+- 2026-12-15 fuel01: car on a plain background looks wrong — every shot needs a real place; the arrow must look like
+  the real dashboard arrow (not a "play" button); top-view car must have a real car shape.
+- 2026-12-15 car01: car interior with a lone door on purple didn't read as a car; a half wheel looked like "a stick".
+- 2026-12-15: realistic 3D, studio, engraving, documentary and mannequin looks were all rejected — stay with hf/kit.
+- 2026-12-15: YouTube needs its own title + description.
+
+---------------------------------------------------------------------------------------------------------------------
+
+## Sources
+
+- Shorts retention benchmark (508K posts): https://quso.ai/research/video-retention-benchmarks
+- "Viewed vs swiped away" = hook score: https://1of10.com/blog/youtube-shorts-analytics/
+- Speech in the first 3 s raises retention (Reels analysis): https://emplifi.io/?p=23678
+- Most-viewed Shorts data (length/engagement): https://www.adobe.com/se/express/learn/blog/secret-to-viral-youtube-shorts
+- Zack D. Films "How Stitches Work" (253M views, 31 s; ends as soon as the question is answered; title does the
+  thumbnail's job): https://danielrusnok.substack.com/p/how-a-faceless-channel-engineered
+- Our own Zack D. Films frame analysis (5 videos) and the Mr Omi tutorial notes: data/learnings.md (2026-12-15)

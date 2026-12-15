@@ -1,5 +1,7 @@
 # BRAIN.md: how Claude makes the explainer channel's videos (v1, 2026-11-14). Read fully before every run.
 
+> **Before every video read PLAYBOOK.md** (topic filter, beat sheet, tension toolkit, script rules, packaging, measuring, pre-flight checklist).
+
 Second, separate brand of Jan (first one: @theaitoolfinds, repo jkproduction1/theaitoolfinds-bot — never touch that repo from here).
 Account: **@oohgoodquestion** (display name "Ooh, Good Question"; Jan chose it 2026-11-14) on Instagram + TikTok.
 Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them once the accounts are connected in Zernio).

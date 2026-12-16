@@ -1,27 +1,55 @@
 [
  {
-  "name": "vA_brian_acting",
+  "name": "vD_adam",
   "text": "This jet is landing at a hundred and fifty miles an hour... and in two seconds, it has to stop. The runway is barely longer than a football field. Miss the wire... and you have to take off again. That's how...",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
   "stability": 0.35,
   "style": 0.4,
   "pause_cap": 0.6,
   "speed": 1.0
  },
  {
-  "name": "vB_bill_doc",
+  "name": "vE_josh",
   "text": "This jet is landing at a hundred and fifty miles an hour... and in two seconds, it has to stop. The runway is barely longer than a football field. Miss the wire... and you have to take off again. That's how...",
-  "voice_id": "pqHfZKP75CvOlQylNhV4",
-  "stability": 0.4,
-  "style": 0.35,
+  "voice_id": "TxGEqnHWrfWFTfGW9XjX",
+  "stability": 0.35,
+  "style": 0.4,
   "pause_cap": 0.6,
   "speed": 1.0
  },
  {
-  "name": "vC_george_story",
+  "name": "vF_callum",
   "text": "This jet is landing at a hundred and fifty miles an hour... and in two seconds, it has to stop. The runway is barely longer than a football field. Miss the wire... and you have to take off again. That's how...",
-  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
   "stability": 0.35,
-  "style": 0.45,
+  "style": 0.4,
+  "pause_cap": 0.6,
+  "speed": 1.0
+ },
+ {
+  "name": "vG_liam",
+  "text": "This jet is landing at a hundred and fifty miles an hour... and in two seconds, it has to stop. The runway is barely longer than a football field. Miss the wire... and you have to take off again. That's how...",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "stability": 0.35,
+  "style": 0.4,
+  "pause_cap": 0.6,
+  "speed": 1.0
+ },
+ {
+  "name": "vH_eric",
+  "text": "This jet is landing at a hundred and fifty miles an hour... and in two seconds, it has to stop. The runway is barely longer than a football field. Miss the wire... and you have to take off again. That's how...",
+  "voice_id": "cjVigY5qzO86Huf0OWal",
+  "stability": 0.35,
+  "style": 0.4,
+  "pause_cap": 0.6,
+  "speed": 1.0
+ },
+ {
+  "name": "vI_daniel",
+  "text": "This jet is landing at a hundred and fifty miles an hour... and in two seconds, it has to stop. The runway is barely longer than a football field. Miss the wire... and you have to take off again. That's how...",
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "stability": 0.35,
+  "style": 0.4,
   "pause_cap": 0.6,
   "speed": 1.0
  }

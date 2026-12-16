@@ -1,10 +1,10 @@
 [
  {
-  "name": "el01_vB",
-  "text": "This elevator cable just snapped. You're twenty floors up... falling faster every second. But up top, a wheel spins faster... and faster... until it locks. And two steel clamps bite the rails. You stop. Now imagine...",
+  "name": "el01_vB2",
+  "text": "This elevator cable just snapped. You're twenty floors up, falling faster every second. But up top, a wheel spins faster and faster, until it locks. And two steel clamps bite the rails. You stop. Now imagine...",
   "speed": 1.15,
   "stability": 0.7,
   "style": 0.05,
-  "pause_cap": 0.25
+  "pause_cap": 0.12
  }
 ]

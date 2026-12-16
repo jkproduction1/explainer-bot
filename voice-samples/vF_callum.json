@@ -1,0 +1,207 @@
+[
+ {
+  "word": "This",
+  "start": 0.0,
+  "end": 0.21
+ },
+ {
+  "word": "jet",
+  "start": 0.24,
+  "end": 0.48
+ },
+ {
+  "word": "is",
+  "start": 0.56,
+  "end": 0.72
+ },
+ {
+  "word": "landing",
+  "start": 0.8,
+  "end": 1.2
+ },
+ {
+  "word": "at",
+  "start": 1.24,
+  "end": 1.28
+ },
+ {
+  "word": "a",
+  "start": 1.36,
+  "end": 1.52
+ },
+ {
+  "word": "hundred",
+  "start": 1.56,
+  "end": 1.84
+ },
+ {
+  "word": "and",
+  "start": 1.96,
+  "end": 2.08
+ },
+ {
+  "word": "fifty",
+  "start": 2.16,
+  "end": 2.32
+ },
+ {
+  "word": "miles",
+  "start": 2.48,
+  "end": 2.8
+ },
+ {
+  "word": "an",
+  "start": 2.88,
+  "end": 2.96
+ },
+ {
+  "word": "hour",
+  "start": 3.16,
+  "end": 3.84
+ },
+ {
+  "word": "and",
+  "start": 3.92,
+  "end": 4.0
+ },
+ {
+  "word": "in",
+  "start": 4.08,
+  "end": 4.16
+ },
+ {
+  "word": "two",
+  "start": 4.24,
+  "end": 4.4
+ },
+ {
+  "word": "seconds",
+  "start": 4.48,
+  "end": 5.2
+ },
+ {
+  "word": "it",
+  "start": 5.28,
+  "end": 5.36
+ },
+ {
+  "word": "has",
+  "start": 5.44,
+  "end": 5.6
+ },
+ {
+  "word": "to",
+  "start": 5.68,
+  "end": 5.76
+ },
+ {
+  "word": "stop",
+  "start": 5.84,
+  "end": 6.72
+ },
+ {
+  "word": "The",
+  "start": 6.76,
+  "end": 6.8
+ },
+ {
+  "word": "runway",
+  "start": 6.88,
+  "end": 7.36
+ },
+ {
+  "word": "is",
+  "start": 7.48,
+  "end": 7.6
+ },
+ {
+  "word": "barely",
+  "start": 7.72,
+  "end": 8.0
+ },
+ {
+  "word": "longer",
+  "start": 8.08,
+  "end": 8.4
+ },
+ {
+  "word": "than",
+  "start": 8.48,
+  "end": 8.56
+ },
+ {
+  "word": "a",
+  "start": 8.64,
+  "end": 8.72
+ },
+ {
+  "word": "football",
+  "start": 8.92,
+  "end": 9.12
+ },
+ {
+  "word": "field",
+  "start": 9.2,
+  "end": 10.08
+ },
+ {
+  "word": "Miss",
+  "start": 10.2,
+  "end": 10.32
+ },
+ {
+  "word": "the",
+  "start": 10.36,
+  "end": 10.4
+ },
+ {
+  "word": "wire",
+  "start": 10.56,
+  "end": 11.36
+ },
+ {
+  "word": "and",
+  "start": 11.44,
+  "end": 11.52
+ },
+ {
+  "word": "you",
+  "start": 11.6,
+  "end": 11.68
+ },
+ {
+  "word": "have",
+  "start": 11.76,
+  "end": 11.84
+ },
+ {
+  "word": "to",
+  "start": 11.92,
+  "end": 12.0
+ },
+ {
+  "word": "take",
+  "start": 12.08,
+  "end": 12.16
+ },
+ {
+  "word": "off",
+  "start": 12.24,
+  "end": 12.4
+ },
+ {
+  "word": "again",
+  "start": 12.48,
+  "end": 13.36
+ },
+ {
+  "word": "That's",
+  "start": 13.48,
+  "end": 13.68
+ },
+ {
+  "word": "how",
+  "start": 13.88,
+  "end": 14.4
+ }
+]

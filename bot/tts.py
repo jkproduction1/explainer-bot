@@ -51,7 +51,7 @@ def _elevenlabs(text: str, mp3: Path, voice_id: str | None = None):
               "voice_settings": {
                   "stability": float(os.getenv("EL_STABILITY", config.EL_STABILITY)),
                   "similarity_boost": float(os.getenv("EL_SIMILARITY", config.EL_SIMILARITY)),
-                  "style": float(os.getenv("EL_STYLE", "0.0")), "use_speaker_boost": True,
+                  "style": float(os.getenv("EL_STYLE", config.EL_STYLE)), "use_speaker_boost": True,
                   "speed": float(os.getenv("EL_SPEED", config.EL_SPEED))}},
         timeout=120,
     )
@@ -79,7 +79,7 @@ def _elevenlabs(text: str, mp3: Path, voice_id: str | None = None):
 
 def _snappy(mp3: Path, words, cap=None):
     """Cut long pauses, then speed the whole read up (pitch stays the same). EL_PAUSE_CAP keeps longer dramatic pauses."""
-    cap = float(os.getenv("EL_PAUSE_CAP", "0.15")) if cap is None else cap
+    cap = float(os.getenv("EL_PAUSE_CAP", config.EL_PAUSE_CAP)) if cap is None else cap
     import numpy as np
     from scipy.io import wavfile
 

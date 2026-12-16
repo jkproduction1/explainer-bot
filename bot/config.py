@@ -19,9 +19,11 @@ YOUTUBE_USERNAME = os.getenv("YOUTUBE_USERNAME", "").strip().lstrip("@").lower()
 # ElevenLabs voice: "Brian" (deep, calm American narrator; Jan picked it 2026-12-15, own voice, not the first channel's)
 EL_VOICE = "nPczCjzI2devNBz1zQrb"
 EL_MODEL = "eleven_v4"
-EL_STABILITY = 0.6
+EL_STABILITY = 0.35   # Jan 2026-12-16: "vA Brian" acting voice (more emotion)
+EL_STYLE = 0.4
+EL_PAUSE_CAP = 0.6    # keep dramatic pauses
 EL_SIMILARITY = 0.3
-EL_SPEED = 1.05  # Brian at 0.9 felt too slow to Jan
+EL_SPEED = 1.0  # Brian at 0.9 felt too slow to Jan
 
 # Free fallback voice (Microsoft Edge TTS) if ElevenLabs fails
 VOICE = os.getenv("TTS_VOICE", "en-US-AndrewNeural")

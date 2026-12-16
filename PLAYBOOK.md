@@ -15,6 +15,8 @@ data (sources at the bottom) and Jan's notes on every video. When Jan corrects s
 - **Look:** clean daylight 3D world (no heavy cinematic grading needed). Three modes: REALITY (machine in its world), SIMULATION (dark space with a grid floor: paths, forces, waves), X-RAY (see-through inside). Big on-screen numbers + small labels. New angle every 1.5-3 s, camera always moving with intent. No characters by default.
 - **Colours:** the old violet/lime brand is dropped. New palette + logo come later; until then neutral white captions with ONE accent colour for numbers.
 - **Length:** 45-75 s.
+- **Captions: always ONE line** (Jan, 2026-12-16). Short chunks of 2-4 words, never wrap; shrink the font a little before ever breaking a line.
+- **Everything important must read at a glance:** the key object (e.g. the arresting wires) gets extra thickness, brightness and a contrasting edge/glow against its background. Check every still for contrast (bright on dark, dark on bright) before showing Jan.
 - **Loop:** the last line ends on a connector ("That's how...", "That's why...", "So...") that flows into the first line. The first line must still work on its own.
 - **Voice (chosen 2026-12-16): "vA Brian"** = ElevenLabs Brian, stability 0.35, style 0.4, speed 1.0, pauses kept up to 0.35 s (defaults in bot/config.py). Write "..." where a dramatic pause belongs.
 

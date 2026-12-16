@@ -8,6 +8,16 @@ data (sources at the bottom) and Jan's notes on every video. When Jan corrects s
 ---------------------------------------------------------------------------------------------------------------------
 
 
+
+## 000. LOCKED FORMAT (Jan, 2026-12-16) - read this first
+- **What:** 3D machines and mechanisms that everyone is curious about (vehicles, aircraft, ships, space, big engineering, physics in motion). Proven format: Kinetic Studios (median ~870k views per Short in their first month) - learn from it, never clone it (no yellow bracket HUD, no same topics).
+- **Topic filter:** a mechanism you only understand when you SEE it move + a number that shocks + a reason to send it to a friend. Not in the scriptwriter-skill "taken" list, not a topic Kinetic already did.
+- **Look:** clean daylight 3D world (no heavy cinematic grading needed). Three modes: REALITY (machine in its world), SIMULATION (dark space with a grid floor: paths, forces, waves), X-RAY (see-through inside). Big on-screen numbers + small labels. New angle every 1.5-3 s, camera always moving with intent. No characters by default.
+- **Colours:** the old violet/lime brand is dropped. New palette + logo come later; until then neutral white captions with ONE accent colour for numbers.
+- **Length:** 45-75 s.
+- **Loop:** the last line ends on a connector ("That's how...", "That's why...", "So...") that flows into the first line. The first line must still work on its own.
+- **Voice:** not the sterile one. Pick from acting samples (lower stability ~0.35, style ~0.4, keep dramatic pauses).
+
 ## 00. Long-term goal (Jan, 2026-12-15): views, reach, money
 - **Shorts = reach + subscribers, not money.** Shorts RPM ~$0.03-0.10 (~$30-100 per 1M views); long-form RPM ~$1-30. Mid-roll ads only on videos 8+ min.
 - **Phase 1 (now -> 1,000 subs):** one Short a day, find the topics and look that win (log every video in data/learnings.md).

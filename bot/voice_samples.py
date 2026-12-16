@@ -17,6 +17,10 @@ queue = json.loads((config.DATA / "voice_queue.json").read_text())
 for job in queue:
     mp3 = out / f"{job['name']}.mp3"
     os.environ["EL_SPEED"] = str(job.get("speed", config.EL_SPEED))  # optional per-job speed (0.7-1.2)
+    # optional per-job voice acting: lower stability + some style = more emotion; pause_cap keeps dramatic pauses
+    os.environ["EL_STABILITY"] = str(job.get("stability", config.EL_STABILITY))
+    os.environ["EL_STYLE"] = str(job.get("style", 0.0))
+    os.environ["EL_PAUSE_CAP"] = str(job.get("pause_cap", 0.15))
     try:
         words = tts.synthesize(job["text"], mp3, job.get("voice_id"))
         (out / f"{job['name']}.json").write_text(json.dumps(words, indent=1))

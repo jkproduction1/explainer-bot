@@ -16,7 +16,7 @@ data (sources at the bottom) and Jan's notes on every video. When Jan corrects s
 - **Colours:** the old violet/lime brand is dropped. New palette + logo come later; until then neutral white captions with ONE accent colour for numbers.
 - **Length:** 45-75 s.
 - **Loop:** the last line ends on a connector ("That's how...", "That's why...", "So...") that flows into the first line. The first line must still work on its own.
-- **Voice (chosen 2026-12-16): "vA Brian"** = ElevenLabs Brian, stability 0.35, style 0.4, speed 1.0, pauses kept up to 0.6 s (defaults in bot/config.py). Write "..." where a dramatic pause belongs.
+- **Voice (chosen 2026-12-16): "vA Brian"** = ElevenLabs Brian, stability 0.35, style 0.4, speed 1.0, pauses kept up to 0.35 s (defaults in bot/config.py). Write "..." where a dramatic pause belongs.
 
 ## 00. Long-term goal (Jan, 2026-12-15): views, reach, money
 - **Shorts = reach + subscribers, not money.** Shorts RPM ~$0.03-0.10 (~$30-100 per 1M views); long-form RPM ~$1-30. Mid-roll ads only on videos 8+ min.

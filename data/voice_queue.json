@@ -1,27 +1,10 @@
 [
  {
-  "name": "c1_vA",
-  "text": "This jet lands at a hundred and fifty miles an hour... on a runway that moves. It has three hundred feet to stop. Brakes can't do that. So it drops a hook... and aims for a steel wire. There are only three. The hook grabs one... and the wire pulls on a giant brake under the deck. The jet stops in two seconds. But here's the crazy part. At touchdown... the pilot goes to full power. Because if the hook misses... he has to fly off, and try again. That's how...",
-  "speed": 1.12,
-  "stability": 0.5,
-  "style": 0.2,
-  "pause_cap": 0.2
- },
- {
-  "name": "c1_vB",
-  "text": "This jet lands at a hundred and fifty miles an hour... on a runway that moves. It has three hundred feet to stop. Brakes can't do that. So it drops a hook... and aims for a steel wire. There are only three. The hook grabs one... and the wire pulls on a giant brake under the deck. The jet stops in two seconds. But here's the crazy part. At touchdown... the pilot goes to full power. Because if the hook misses... he has to fly off, and try again. That's how...",
+  "name": "el01_vB",
+  "text": "This elevator cable just snapped. You're twenty floors up... falling faster every second. But up top, a wheel spins faster... and faster... until it locks. And two steel clamps bite the rails. You stop. Now imagine...",
   "speed": 1.15,
   "stability": 0.7,
   "style": 0.05,
-  "pause_cap": 0.15
- },
- {
-  "name": "c1_vC",
-  "text": "This jet lands at a hundred and fifty miles an hour... on a runway that moves. It has three hundred feet to stop. Brakes can't do that. So it drops a hook... and aims for a steel wire. There are only three. The hook grabs one... and the wire pulls on a giant brake under the deck. The jet stops in two seconds. But here's the crazy part. At touchdown... the pilot goes to full power. Because if the hook misses... he has to fly off, and try again. That's how...",
-  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
-  "speed": 1.12,
-  "stability": 0.5,
-  "style": 0.2,
-  "pause_cap": 0.2
+  "pause_cap": 0.25
  }
 ]

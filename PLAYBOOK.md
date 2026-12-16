@@ -14,7 +14,10 @@ data (sources at the bottom) and Jan's notes on every video. When Jan corrects s
 - **Topic filter:** a mechanism you only understand when you SEE it move + a number that shocks + a reason to send it to a friend. Not in the scriptwriter-skill "taken" list, not a topic Kinetic already did.
 - **Look:** clean daylight 3D world (no heavy cinematic grading needed). Three modes: REALITY (machine in its world), SIMULATION (dark space with a grid floor: paths, forces, waves), X-RAY (see-through inside). Big on-screen numbers + small labels. New angle every 1.5-3 s, camera always moving with intent. No characters by default.
 - **Colours:** the old violet/lime brand is dropped. New palette + logo come later; until then neutral white captions with ONE accent colour for numbers.
-- **Length:** 45-75 s.
+- **Length (Jan, 2026-12-16): max 40 s, default ~30 s.** Every shot max 2.5 s, first cut inside 2 s (13-15 shots per 30 s). A 4-5 s shot = people scroll.
+- **Render:** picture is rendered in Blender (Cycles, GPU) on Jan's PC, file per video in D:\\oohgoodquestio (1080x1920 still ~8 s on the RTX 3060). The cloud three.js render was too low quality (no GPU). Voice, captions, numbers, music, Telegram stay in the cloud pipeline.
+- **Real objects look real:** wires are steel, not glowing colour bars; highlight only the one that matters, with a thin outline.
+- **Brand detail:** the name OOH GOOD QUESTION appears somewhere in the world of every video as a small painted detail (deck, wall, sign).
 - **Captions: always ONE line** (Jan, 2026-12-16). Short chunks of 2-4 words, never wrap; shrink the font a little before ever breaking a line.
 - **Everything important must read at a glance:** the key object (e.g. the arresting wires) gets extra thickness, brightness and a contrasting edge/glow against its background. Check every still for contrast (bright on dark, dark on bright) before showing Jan.
 - **Loop:** the last line ends on a connector ("That's how...", "That's why...", "So...") that flows into the first line. The first line must still work on its own.

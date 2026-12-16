@@ -23,6 +23,17 @@ data (sources at the bottom) and Jan's notes on every video. When Jan corrects s
 - **Loop:** the last line ends on a connector ("That's how...", "That's why...", "So...") that flows into the first line. The first line must still work on its own.
 - **Voice (chosen 2026-12-16): "vA Brian"** = ElevenLabs Brian, stability 0.35, style 0.4, speed 1.0, pauses kept up to 0.35 s (defaults in bot/config.py). Write "..." where a dramatic pause belongs.
 
+
+### Captions and on-screen numbers (researched 2026-12-16)
+Sources are mostly caption-tool vendor guides (weak evidence, treat as starting point, verify with our own retention data).
+- Position: centre, about 60% from the top (y ~1150-1200 of 1920). Never in the bottom ~450 px (title, buttons) or right ~120 px, never in the top ~220 px.
+- One line, 1-3 words, UPPERCASE, heavy sans (Montserrat ExtraBold), ~80 px at 1080 wide (about 7-10% of frame height with stroke), white with thick black outline.
+- The word being spoken is highlighted in the accent colour (azure #38D6FF); small pop on each new chunk.
+- Big numbers (150 MPH, 300 FT, 2.0 SEC) go in the upper third (y ~400), counting up; unit small in accent.
+- Labels on objects: small tag with a thin accent line pinned to the object.
+- No afterburner flames / fake VFX on models (Jan: looks bad).
+- Logo: white question mark, azure target dot, dark radar grid (logo A2-blue).
+
 ## 00. Long-term goal (Jan, 2026-12-15): views, reach, money
 - **Shorts = reach + subscribers, not money.** Shorts RPM ~$0.03-0.10 (~$30-100 per 1M views); long-form RPM ~$1-30. Mid-roll ads only on videos 8+ min.
 - **Phase 1 (now -> 1,000 subs):** one Short a day, find the topics and look that win (log every video in data/learnings.md).

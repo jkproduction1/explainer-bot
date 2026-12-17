@@ -57,7 +57,7 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
   Older notes above (Bricolage / Inter, no outline) are for the 2D/HF kit only.
 - **Voice**: ElevenLabs Brian, speed 1.15, stability ~0.7–0.9, style 0–0.05, pause_cap ~0.12. Plain, calm, matter-of-fact read –
   no acted drama on short punch lines ("Flash. Bang. Nothing." must not sound theatrical or deflated). Make 2–3 variants and let Jan pick.
-- **Mix**: the voice always wins. SFX and music are ducked under the voice (sidechain), SFX never louder than the voice;
+- **Mix**: the voice always wins. NO ducking / sidechain (Jan rejected it) — SFX and music are simply mixed lower, at a fixed level, never louder than the voice;
   music clearly audible but under it. Same balance as elevator01.
 - **Workflow**: show stills for approval before any animation render; render ONE Blender job at a time (two in parallel only
   slow each other down); final render in Cycles 1080x1920 only after the voice and cut lengths are locked.

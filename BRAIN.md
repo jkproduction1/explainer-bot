@@ -50,6 +50,19 @@ Repo Variables IG_USERNAME / TIKTOK_USERNAME = oohgoodquestion (Jan sets them on
   ends with #shorts) and `yt_description` (2–3 plain sentences with the key fact + the source, then 3–4 hashtags incl. #shorts).
   The IG caption is not reused on YouTube.
 
+## Blender story videos (elevator01, lightning01) – house rules (Jan, 2026-12-17/18)
+- **Captions = the elevator01 style** (`overlay_el.py`): Montserrat 800, UPPERCASE, white with a thick black outline (9 px at 1080 w),
+  the word being spoken in accent blue (56,214,255), 1–3 words per chunk on ONE line, short pop-in (+10 % scale for 0.09 s),
+  centred at y ≈ 1180 of 1920. Max text width 900 px (auto-shrink font) so captions never run to the frame edges.
+  Older notes above (Bricolage / Inter, no outline) are for the 2D/HF kit only.
+- **Voice**: ElevenLabs Brian, speed 1.15, stability ~0.7–0.9, style 0–0.05, pause_cap ~0.12. Plain, calm, matter-of-fact read –
+  no acted drama on short punch lines ("Flash. Bang. Nothing." must not sound theatrical or deflated). Make 2–3 variants and let Jan pick.
+- **Mix**: the voice always wins. SFX and music are ducked under the voice (sidechain), SFX never louder than the voice;
+  music clearly audible but under it. Same balance as elevator01.
+- **Workflow**: show stills for approval before any animation render; render ONE Blender job at a time (two in parallel only
+  slow each other down); final render in Cycles 1080x1920 only after the voice and cut lengths are locked.
+- Do only what Jan asked in that step (e.g. "make the voice" = voice only), then show it.
+
 ## 3. Facts (hard rule)
 - Every number and claim is checked against reliable sources (space agencies, universities, Britannica, peer-reviewed or
   well-sourced science journalism) BEFORE the script is written. No invented numbers. If sources disagree, say the range

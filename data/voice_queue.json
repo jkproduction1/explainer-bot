@@ -1,10 +1,10 @@
 [
  {
-  "name": "el01_ok2",
-  "text": "You stop. And everyone's okay. Now imagine...",
+  "name": "lt01_v1",
+  "text": "Lightning just hit this plane. Twenty thousand amps. It races down the body. Right past you. But the metal skin is a cage. The bolt slides around you, out the tail. Flash. Bang. Nothing. Planes get hit about once a year. Now imagine...",
   "speed": 1.15,
   "stability": 0.7,
   "style": 0.05,
-  "pause_cap": 0.2
+  "pause_cap": 0.12
  }
 ]

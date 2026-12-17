@@ -1,0 +1,33 @@
+name: Post one video directly (no Telegram)
+# ONE-OFF, only when Jan explicitly asks. Schedules a folder from the `videos` branch to the pinned accounts only.
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Folder on the videos branch, e.g. 2026-12-17_0358_elevator01"
+        required: true
+      delay_min:
+        description: "Minutes from now"
+        default: "10"
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          IG_USERNAME: ${{ vars.IG_USERNAME }}
+          TIKTOK_USERNAME: ${{ vars.TIKTOK_USERNAME }}
+          YOUTUBE_USERNAME: ${{ vars.YOUTUBE_USERNAME }}
+          DELAY_MIN: ${{ github.event.inputs.delay_min }}
+          FOLDER: ${{ github.event.inputs.folder }}
+        run: |
+          if [ -z "$ZERNIO_API_KEY" ] || [ -z "$IG_USERNAME" ]; then echo "not configured"; exit 1; fi
+          python -u -m bot.direct_post "$FOLDER"

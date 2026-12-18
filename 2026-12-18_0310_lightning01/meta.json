@@ -1,0 +1,14 @@
+{
+ "name": "lightning01",
+ "topic": "What happens when lightning hits a plane",
+ "yt_title": "What Happens When Lightning Hits Your Plane #shorts",
+ "summary_cs": "Co se stane, když do letadla udeří blesk: proud (desítky tisíc A) proběhne po kovovém plášti, který funguje jako Faradayova klec, a odejde koncem letadla (např. ocasem). Cestující uvnitř nic nepoznají. Dopravní letadlo dostane blesk v průměru zhruba jednou ročně.",
+ "sources": [
+  "Scientific American (Lightning Technologies): current travels through the conductive exterior skin and exits off an extremity such as the tail; each US airliner struck about once a year - https://www.scientificamerican.com/article/what-happens-when-lightni/",
+  "Smithsonian Air & Space: every airliner is struck at least once a year on average; aluminium hull conducts the charge from entry to exit - https://www.smithsonianmag.com/air-space-magazine/how-things-work-lightning-protection-161993347/",
+  "SKYbrary: one strike per ~1,000 flight hours, roughly once a year for airliners - https://skybrary.aero/articles/lightning-protection-certification-aircraft",
+  "Peak currents: typical flash on the order of 20,000 A (Physics Factbook); IEC 62305-1 median ~35 kA - https://hypertextbook.com/facts/1997/BrookeHaramija.shtml"
+ ],
+ "duration": 13.2,
+ "created": "2026-12-18_0310"
+}

@@ -1,7 +1,71 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "analytics_access": true,
  "posts": [
+  {
+   "name": null,
+   "post_id": "6b249671d096aba963d62739",
+   "published_at": "2026-12-18T02:58:33.000Z",
+   "status": "published",
+   "hook": "What Pilots Don't Tell You About Storms #aviation #lightning #shorts",
+   "total": {
+    "views": 1013,
+    "reach": 0,
+    "impressions": 0,
+    "likes": 28,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0,
+    "reposts": 0
+   },
+   "platforms": [
+    {
+     "platform": "youtube",
+     "url": "https://www.youtube.com/watch?v=dWFwKXtFRkM",
+     "views": 1013,
+     "reach": 0,
+     "impressions": 0,
+     "likes": 28,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "follows": 0,
+     "reposts": 0
+    }
+   ]
+  },
+  {
+   "name": null,
+   "post_id": "6b249671d096aba963d62739",
+   "published_at": "2026-12-18T02:58:25.000Z",
+   "status": "published",
+   "hook": "What Pilots Don't Tell You About Storms #aviation #lightning",
+   "total": {
+    "views": 1454,
+    "reach": 1005,
+    "impressions": 1454,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reposts": 0
+   },
+   "platforms": [
+    {
+     "platform": "instagram",
+     "url": "https://www.instagram.com/reel/DhEu7T0vky_/",
+     "views": 1454,
+     "reach": 1005,
+     "impressions": 1454,
+     "likes": 3,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "reposts": 0
+    }
+   ]
+  },
   {
    "name": null,
    "post_id": "6b23519aaf86322a61dd8971",
@@ -9,7 +73,7 @@
    "status": "published",
    "hook": "20 floors up. The cable snaps. And you survive? #elevator #engineering #physics",
    "total": {
-    "views": 1281,
+    "views": 2133,
     "reach": 0,
     "impressions": 0,
     "likes": 4,
@@ -23,7 +87,7 @@
     {
      "platform": "youtube",
      "url": "https://www.youtube.com/watch?v=fzYyJQfzy8Q",
-     "views": 1281,
+     "views": 2133,
      "reach": 0,
      "impressions": 0,
      "likes": 4,
@@ -42,9 +106,9 @@
    "status": "published",
    "hook": "20 floors up. The cable snaps. And you survive?  #elevator #engineering #physics",
    "total": {
-    "views": 158,
-    "reach": 112,
-    "impressions": 158,
+    "views": 159,
+    "reach": 113,
+    "impressions": 159,
     "likes": 0,
     "comments": 0,
     "shares": 0,
@@ -55,9 +119,9 @@
     {
      "platform": "instagram",
      "url": "https://www.instagram.com/reel/DhCLn2rhgf4/",
-     "views": 158,
-     "reach": 112,
-     "impressions": 158,
+     "views": 159,
+     "reach": 113,
+     "impressions": 159,
      "likes": 0,
      "comments": 0,
      "shares": 0,
@@ -73,9 +137,9 @@
    "status": "published",
    "hook": "This Wire Stops a Fighter Jet #fighterjet #engineering",
    "total": {
-    "views": 168,
-    "reach": 119,
-    "impressions": 168,
+    "views": 170,
+    "reach": 121,
+    "impressions": 170,
     "likes": 1,
     "comments": 2,
     "shares": 0,
@@ -86,9 +150,9 @@
     {
      "platform": "instagram",
      "url": "https://www.instagram.com/reel/DhA1D5KxJb5/",
-     "views": 168,
-     "reach": 119,
-     "impressions": 168,
+     "views": 170,
+     "reach": 121,
+     "impressions": 170,
      "likes": 1,
      "comments": 2,
      "shares": 0,
@@ -104,10 +168,10 @@
    "status": "published",
    "hook": "This Wire Stops a Fighter Jet #fighterjet #engineering",
    "total": {
-    "views": 21447,
+    "views": 26634,
     "reach": 0,
     "impressions": 0,
-    "likes": 311,
+    "likes": 349,
     "comments": 3,
     "shares": 0,
     "saves": 0,
@@ -118,10 +182,10 @@
     {
      "platform": "youtube",
      "url": "https://www.youtube.com/watch?v=RxzoCm80vS0",
-     "views": 21447,
+     "views": 26634,
      "reach": 0,
      "impressions": 0,
-     "likes": 311,
+     "likes": 349,
      "comments": 3,
      "shares": 0,
      "saves": 0,

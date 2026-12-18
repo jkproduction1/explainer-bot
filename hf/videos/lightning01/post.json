@@ -1,0 +1,15 @@
+{
+ "topic": "What happens when lightning hits a plane",
+ "yt_title": "What Happens When Lightning Hits Your Plane #shorts",
+ "caption": "20,000 amps hit the plane… and the passengers barely notice ⚡✈️ Send this to someone who's scared of flying.\n\n#aviation #lightning #physics #science #airplane",
+ "yt_description": "Every airliner gets hit by lightning about once a year. The current races along the metal skin, which works like a Faraday cage, and leaves through an extremity like the tail, so the people inside are safe.\n\n#aviation #lightning #physics #science\n\n3D models (CC BY 4.0, Sketchfab):\nAirbus A320-200 V2 by fDlruosne - https://sketchfab.com/3d-models/c078f9af15884a6b820c7e778831b110\nSeat by shah_max - https://sketchfab.com/3d-models/8336f7cd7d1d438182d349e8e7bdb085\nSky HDRI: Poly Haven (CC0)",
+ "music_credit_yt": "Music: Action Dramatic Trailer Epic by Tunetank (Pixabay)",
+ "summary_cs": "Co se stane, když do letadla udeří blesk: proud (desítky tisíc A) proběhne po kovovém plášti, který funguje jako Faradayova klec, a odejde koncem letadla (např. ocasem). Cestující uvnitř nic nepoznají. Dopravní letadlo dostane blesk v průměru zhruba jednou ročně.",
+ "sources": [
+  "Scientific American (Lightning Technologies): current travels through the conductive exterior skin and exits off an extremity such as the tail; each US airliner struck about once a year - https://www.scientificamerican.com/article/what-happens-when-lightni/",
+  "Smithsonian Air & Space: every airliner is struck at least once a year on average; aluminium hull conducts the charge from entry to exit - https://www.smithsonianmag.com/air-space-magazine/how-things-work-lightning-protection-161993347/",
+  "SKYbrary: one strike per ~1,000 flight hours, roughly once a year for airliners - https://skybrary.aero/articles/lightning-protection-certification-aircraft",
+  "Peak currents: typical flash on the order of 20,000 A (Physics Factbook); IEC 62305-1 median ~35 kA - https://hypertextbook.com/facts/1997/BrookeHaramija.shtml"
+ ],
+ "cover_at": 0.2
+}

@@ -1,18 +1,26 @@
 [
  {
-  "name": "cat01_m3",
-  "text": "[serious] Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. But you won't use the runway... [excited] The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour. For those two seconds, the ship uses as much power as a small city. The deck ends... and you're flying. So...",
+  "name": "cat01_n1",
+  "text": "[urgent] Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. But you won't use the runway... [excited] The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour. For those two seconds, the ship uses as much power as a small city. The deck ends... and you're flying. So...",
   "speed": 1.15,
-  "stability": 0.42,
-  "style": 0.28,
+  "stability": 0.5,
+  "style": 0.25,
   "pause_cap": 0.12
  },
  {
-  "name": "cat01_m4",
-  "text": "[serious] Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. But you won't use the runway... [excited] The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour. For those two seconds, the ship uses as much power as a small city. The deck ends... and you're flying. So...",
+  "name": "cat01_n2",
+  "text": "[tense] Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. But you won't use the runway... [excited] The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour. For those two seconds, the ship uses as much power as a small city. The deck ends... and you're flying. So...",
   "speed": 1.15,
-  "stability": 0.37,
-  "style": 0.36,
+  "stability": 0.4,
+  "style": 0.3,
+  "pause_cap": 0.12
+ },
+ {
+  "name": "cat01_n3",
+  "text": "[dramatic] Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. But you won't use the runway... [excited] The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour. For those two seconds, the ship uses as much power as a small city. The deck ends... and you're flying. So...",
+  "speed": 1.15,
+  "stability": 0.45,
+  "style": 0.3,
   "pause_cap": 0.12
  }
 ]

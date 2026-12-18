@@ -1,23 +1,23 @@
 [
  {
-  "name": "lt01_vC1",
-  "text": "Lightning just hit this plane. Twenty thousand amps. It races down the body. Right past you. But the metal skin is a cage. The bolt slides around you, out the tail. A flash, a bang, and nothing happens. Planes get hit about once a year. Now imagine...",
+  "name": "cat01_v1",
+  "text": "Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. But you won't use the runway... The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour. For those two seconds, the ship uses as much power as a small city. The deck ends... and you're flying. So...",
   "speed": 1.15,
   "stability": 0.6,
   "style": 0.15,
   "pause_cap": 0.12
  },
  {
-  "name": "lt01_vC2",
-  "text": "Lightning just hit this plane. Twenty thousand amps. It races down the body. Right past you. But the metal skin is a cage. The bolt slides around you, out the tail. A flash, a bang, and nothing happens. Planes get hit about once a year. Now imagine...",
+  "name": "cat01_v2",
+  "text": "Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. But you won't use the runway... The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour. For those two seconds, the ship uses as much power as a small city. The deck ends... and you're flying. So...",
   "speed": 1.15,
   "stability": 0.5,
   "style": 0.25,
   "pause_cap": 0.12
  },
  {
-  "name": "lt01_vC3",
-  "text": "Lightning just hit this plane. Twenty thousand amps. It races down the body. Right past you. But the metal skin is a cage. The bolt slides around you, out the tail. A flash, a bang, and nothing happens. Planes get hit about once a year. Now imagine...",
+  "name": "cat01_v3",
+  "text": "Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. But you won't use the runway... The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour. For those two seconds, the ship uses as much power as a small city. The deck ends... and you're flying. So...",
   "speed": 1.15,
   "stability": 0.42,
   "style": 0.35,

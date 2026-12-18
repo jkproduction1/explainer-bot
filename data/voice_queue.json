@@ -1,18 +1,18 @@
 [
  {
-  "name": "cat01_mid1",
-  "text": "[urgent] Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. But you won't use the runway... [excited] The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour. For those two seconds, the ship uses as much power as a small city. The deck ends... and you're flying. So...",
-  "speed": 1.15,
-  "stability": 0.4,
-  "style": 0.3,
-  "pause_cap": 0.12
+  "name": "cat01_d1",
+  "text": "Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. [whispers] But you won't use the runway... [excited] The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour! For those two seconds, the ship uses as much power as a small city. [tense] The deck ends... [relieved] and you're flying. So...",
+  "speed": 1.12,
+  "stability": 0.35,
+  "style": 0.42,
+  "pause_cap": 0.15
  },
  {
-  "name": "cat01_mid2",
-  "text": "[urgent] Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. But you won't use the runway... [excited] The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour. For those two seconds, the ship uses as much power as a small city. The deck ends... and you're flying. So...",
-  "speed": 1.15,
-  "stability": 0.35,
-  "style": 0.4,
-  "pause_cap": 0.12
+  "name": "cat01_d2",
+  "text": "Two seconds. Or you're in the ocean. Your runway is one football field. Your engines are at full power. It's not enough. But you won't use the runway... [excited] The ship will throw you. Magnets under the deck grab your jet. Zero... to one hundred sixty-five miles an hour! For those two seconds, the ship uses as much power as a small city. [tense] The deck ends... [relieved] and you're flying. So...",
+  "speed": 1.12,
+  "stability": 0.38,
+  "style": 0.38,
+  "pause_cap": 0.15
  }
 ]
